@@ -173,7 +173,7 @@ exclusivity. The restraint is the design.
 `.SI` when the headline became "TRUST NO .SI", so the cyan now lands on the
 same two letters in both the big word and the payoff.)
 
-Never put off-white on the cyan: `--ink` on `--signal` is about 1.1:1. Text on
+Never put off-white on the cyan: `--ink` on `--signal` is 1.31:1. Text on
 the cyan fill is `--on-signal` — 11.8:1 on `--signal`, 12.5:1 on
 `--signal-hi`. The cyan itself is 12.8:1 on `--bg`.
 

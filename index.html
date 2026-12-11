@@ -101,6 +101,10 @@ body{
   overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
 }
 
+/* The 3px offset is load-bearing, not cosmetic: it lifts the --ink ring clear
+   of the Afternic button's cyan fill and onto --bg, where it reads 16.7:1.
+   Drawn on the fill it would be about 1.31:1 and fail the 3:1 minimum for a
+   focus indicator. Do not set this to 0. */
 a:focus-visible,button:focus-visible{
   outline:2px solid var(--ink);
   outline-offset:3px;
@@ -275,6 +279,7 @@ a:focus-visible,button:focus-visible{
   letter-spacing:-0.045em;
   font-size:clamp(26px,4.4vw,52px);
   line-height:0.98;
+  text-wrap:balance;
   margin:0;
   max-width:16ch;
 }
@@ -352,6 +357,7 @@ a:focus-visible,button:focus-visible{
   letter-spacing:-0.06em;
   font-size:clamp(40px,11vw,156px);
   line-height:0.95;
+  text-wrap:balance;
   margin:0;
 }
 .reveal p{
