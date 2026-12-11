@@ -29,12 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 
-<script>
-/* JS smooths --p on every browser, so it claims the job before first paint:
-   otherwise the CSS scroll-timeline below gets a frame or two first and the
-   two fight over --p. Without JS that CSS timeline drives the scene instead. */
-document.documentElement.className = 'js-driven';
-</script>
+<!-- .js-driven is set by the script at the end of <body>, not here. It cancels
+     the CSS --p and reveal-gate animations, so it must not be set until the
+     script that replaces them has proven it can run. See the comment there. -->
 
 <style>
 /* Scroll mechanic adapted from "Type Takeover" by Matt Cannon (CodePen, MIT) */
@@ -509,6 +506,17 @@ const SEDO_URL     = "https://sedo.com/search/details/?domain=trustno.si";
   }
   origin();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(origin);
+
+  /* Hand the scene over to JS only now that the setup above has run. This
+     class cancels the CSS --p and reveal-gate animations; set in <head>, as
+     it used to be, it cancelled them before this script had proven itself,
+     so any failure above left .reveal at opacity 0 with nothing to fall back
+     on - the price and all three CTAs invisible for good, and (the gate
+     keyframes being cancelled too) invisible but still clickable. Set here,
+     a failure above leaves the CSS timeline in charge and the page degrades
+     to the no-JS path. It has to precede the first apply() below, because a
+     running CSS animation outranks an inline style in the cascade. */
+  document.documentElement.className = 'js-driven';
 
   /* Reduced motion: the stylesheet pins --p to 1 and shows the reveal.
      Leave it alone - an inline --p here would override that. */
