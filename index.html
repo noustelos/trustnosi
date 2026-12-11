@@ -76,7 +76,16 @@
 }
 
 *{box-sizing:border-box}
-html{background:var(--bg)}
+/* clip, not hidden: overflow-x:hidden on body makes it a scroll container,
+   which is the documented way to break position:sticky on a descendant - and
+   .stage is sticky. clip contains the overflow without that side effect. The
+   hidden line stays first as the fallback for engines without clip support,
+   where it is then overridden. */
+html{
+  background:var(--bg);
+  overflow-x:hidden;
+  overflow-x:clip;
+}
 body{
   margin:0;
   background:var(--bg);
@@ -84,6 +93,7 @@ body{
   font-family:var(--text);
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  overflow-x:clip;
 }
 
 .sr-only{
