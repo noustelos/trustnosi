@@ -79,12 +79,16 @@ that keeps git honest, so do that too.
 ## Stack
 
 Single `index.html` with inline CSS and JS. No framework, no build step, no
-dependencies. One webfont (Archivo Black, Google Fonts); everything else is a
-system stack. Transforms and opacity only — no `backdrop-filter`, no blur
+dependencies. One webfont (Archivo Black), self-hosted from `fonts/` with an
+`@font-face` in the inline CSS and preloaded in `<head>`; everything else is a
+system stack. The page makes **no third-party request at all** - verify with
+the network check in **Checking a change**. Transforms and opacity only — no `backdrop-filter`, no blur
 filters, no canvas/WebGL.
 
 Other files: `robots.txt`, `sitemap.xml` (1 URL), `llms.txt`, `og-image.png`
-(1200×630). The favicon is an inline SVG data URI.
+(1200×630). `fonts/archivo-black-latin.woff2` is the latin subset Google
+Fonts serves, under the OFL 1.1 in `fonts/OFL.txt` - the licence is served with
+the font on purpose, so keep it next to the file. The favicon is an inline SVG data URI.
 
 ## The scroll mechanic
 
@@ -239,7 +243,8 @@ chrome --headless --disable-gpu --screenshot=og-image.png \
   --window-size=1200,630 --virtual-time-budget=4000 og.html
 ```
 
-`og.html` is a throwaway page (black bg, Archivo Black from Google Fonts,
+`og.html` is a throwaway page (black bg, Archivo Black - it may pull it from
+Google Fonts, being throwaway and never served,
 "TRUST NO .SI" with ".SI" in `--signal`, "trustno.si — for sale" beneath).
 Keep it in sync with the accent colour.
 
@@ -268,6 +273,15 @@ Worth re-measuring after any change to the scene:
   be no frame over 50ms.
 - **The no-JS path.** `Emulation.setScriptExecutionDisabled` — `--p` must
   still track scroll off the CSS timeline.
+- **No third-party request.** Record `Network.requestWillBeSent` over a load
+  and a full scroll: every URL must be same-origin, the font the only
+  subresource. (The `https://` strings left in the file are the canonical and
+  og URLs, the JSON-LD `@context`, the SVG namespace and the outbound CTA
+  links — none of them is a request the page makes.)
+- **The script-failure path.** `.js-driven` must not go on until the scene
+  script has actually run. Throw at the top of the body IIFE and confirm the
+  reveal still arrives off the CSS timeline; if it does not, the price and
+  all three CTAs are invisible and the page sells nothing.
 - **Direction symmetry.** Every visual on the stage is a pure function of
   `--p`: the same `--p` must give the same frame whatever the scroll
   direction or history. Reach one scroll position twice — once wheeling down
