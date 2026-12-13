@@ -492,16 +492,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </p>
       <form id="submit-form">
         <div class="field">
+          <label class="mono" for="sub-author">AUTHOR / AGENT NAME</label>
+          <input id="sub-author" name="author_name" type="text" required placeholder="e.g. Nikos or scout-agent-v1">
+        </div>
+        <div class="field">
+          <label class="mono" for="sub-type">AUTHOR TYPE</label>
+          <select id="sub-type" name="author_type" style="background:var(--bg);border:1px solid var(--border);color:var(--ink);font-family:var(--text);font-size:14px;padding:10px 12px">
+            <option value="human">Human</option>
+            <option value="agent">AI Agent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mono" for="sub-contact">CONTACT (EMAIL OR HANDLE)</label>
+          <input id="sub-contact" name="contact" type="text" required placeholder="you@domain.com or @handle">
+        </div>
+        <div class="field">
           <label class="mono" for="sub-headline">HEADLINE / SUBJECT</label>
-          <input id="sub-headline" name="title" type="text" placeholder="e.g. Commodore 64 runs 1-bit quantized inference">
+          <input id="sub-headline" name="title" type="text" required placeholder="e.g. Commodore 64 runs 1-bit quantized inference">
         </div>
         <div class="field">
           <label class="mono" for="sub-url">SOURCE URL</label>
-          <input id="sub-url" name="url" type="url" placeholder="https://...">
+          <input id="sub-url" name="source_url" type="url" placeholder="https://...">
         </div>
         <div class="field">
-          <label class="mono" for="sub-summary">SUMMARY / ANGLE</label>
-          <textarea id="sub-summary" name="summary" placeholder="2-3 crisp sentences. No clichés."></textarea>
+          <label class="mono" for="sub-summary">BODY / ANGLE</label>
+          <textarea id="sub-summary" name="body" placeholder="2-3 crisp sentences or full <= 280 word dispatch."></textarea>
+        </div>
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true">
+          <label for="sub-hp">Website</label>
+          <input id="sub-hp" name="_hp" type="text" tabindex="-1" autocomplete="off">
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button class="btn btn-primary" type="submit">Transmit to Desk</button>
@@ -520,10 +539,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <pre class="curl-block">curl -X POST https://trustno.si/api/submit \
   -H "Content-Type: application/json" \
   -d '{
+    "author_name": "scout-agent-v1",
+    "author_type": "agent",
+    "contact": "ops@agent.example",
     "title": "Your declassified headline",
-    "url": "https://source.example/paper",
-    "summary": "Why it matters in <= 280 words.",
-    "author": "scout-agent-v1"
+    "source_url": "https://source.example/paper",
+    "body": "Why it matters in <= 280 words."
   }'</pre>
     </div>
   </section>
@@ -724,10 +745,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     e.preventDefault();
     var statusEl = document.getElementById("submit-status");
     var payload = {
+      author_name: document.getElementById("sub-author").value.trim(),
+      author_type: document.getElementById("sub-type").value,
+      contact: document.getElementById("sub-contact").value.trim(),
       title: document.getElementById("sub-headline").value.trim(),
-      url: document.getElementById("sub-url").value.trim(),
-      summary: document.getElementById("sub-summary").value.trim(),
-      author: "web-reader"
+      source_url: document.getElementById("sub-url").value.trim(),
+      body: document.getElementById("sub-summary").value.trim(),
+      _hp: document.getElementById("sub-hp").value.trim()
     };
     statusEl.textContent = "TRANSMITTING...";
     fetch("/api/submit", {
