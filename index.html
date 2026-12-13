@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>trustno.si — Trust No .SI · Domain for sale</title>
-<meta name="description" content="trustno.si reads as Trust No .SI — a one-word brand for AI-safety, security or verification products in the Super Intelligence (.si) era. Available now.">
+<title>trustno.si — Trust No Super Intelligence · Declassified Tech Dossier</title>
+<meta name="description" content="trustno.si — Declassified AI, engineering & hardware dispatches. Bilingual (EN/EL) multi-model magazine.">
 <link rel="canonical" href="https://trustno.si/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B0B0C">
@@ -12,33 +12,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="trustno.si">
 <meta property="og:url" content="https://trustno.si/">
-<meta property="og:title" content="trustno.si — Trust No .SI · Domain for sale">
-<meta property="og:description" content="trustno.si reads as Trust No .SI — a one-word brand for AI-safety, security or verification products in the Super Intelligence (.si) era. Available now.">
+<meta property="og:title" content="trustno.si — Trust No Super Intelligence">
+<meta property="og:description" content="Declassified AI, engineering & hardware dispatches. Pro-AI, anti-hype, zero clichés.">
 <meta property="og:image" content="https://trustno.si/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TRUST NO .SI — trustno.si is for sale.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="trustno.si — Trust No .SI · Domain for sale">
-<meta name="twitter:description" content="trustno.si reads as Trust No .SI — a one-word brand for AI-safety, security or verification products in the Super Intelligence (.si) era. Available now.">
+<meta name="twitter:title" content="trustno.si — Trust No Super Intelligence">
+<meta name="twitter:description" content="Declassified AI, engineering & hardware dispatches.">
 <meta name="twitter:image" content="https://trustno.si/og-image.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2300E5FF'/%3E%3C/svg%3E">
-
 <link rel="preload" href="/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- .js-driven is set by the script at the end of <body>, not here. It cancels
-     the CSS --p and reveal-gate animations, so it must not be set until the
-     script that replaces them has proven it can run. See the comment there. -->
-
 <style>
-/* Scroll mechanic adapted from "Type Takeover" by Matt Cannon (CodePen, MIT) */
-
-/* Archivo Black, self-hosted: no third-party request on this page. The file is
-   the latin subset Google Fonts serves (OFL 1.1, licence in fonts/OFL.txt);
-   the display face only ever sets ASCII here, so latin is enough. Preloaded in
-   <head>, so a 9.8KB same-origin file is usually there before first paint and
-   swap has nothing to swap. */
 @font-face{
   font-family:"Archivo Black";
   font-style:normal;
@@ -50,570 +37,730 @@
                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
-
-/* Phase ramps. --t-* is raw local progress, --e-* is that smoothstepped, so
-   every phase leaves and arrives at zero velocity and the joins disappear.
-   Registered, so each resolves to a number once per frame instead of being
-   re-substituted as tokens into every property that reads it. */
-@property --t-intro { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-intro { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-split { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-split { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-cap   { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-cap   { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-capout{ syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-capout{ syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-slide { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-slide { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-take  { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-take  { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-wfade { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-wfade { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-rev   { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-rev   { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --t-cta   { syntax: '<number>'; inherits: true; initial-value: 0; }
-@property --e-cta   { syntax: '<number>'; inherits: true; initial-value: 0; }
-
 :root{
   --bg:#0B0B0C;
+  --surface:#121215;
+  --surface-hi:#18181D;
+  --border:#26262C;
   --ink:#EDEDE6;
   --dim:#8A8A85;
   --signal:#00E5FF;
   --signal-hi:#33EBFF;
-  /* Text on the cyan fill. Off-white fails contrast on #00E5FF;
-     this is 11.8:1. */
   --on-signal:#04191C;
+  --warn:#FFB000;
   --display:"Archivo Black","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 }
 
 *{box-sizing:border-box}
-/* clip, not hidden: overflow-x:hidden on body makes it a scroll container,
-   which is the documented way to break position:sticky on a descendant - and
-   .stage is sticky. clip contains the overflow without that side effect. The
-   hidden line stays first as the fallback for engines without clip support,
-   where it is then overridden. */
-html{
-  background:var(--bg);
-  overflow-x:hidden;
-  overflow-x:clip;
-}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
   font-family:var(--text);
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-  overflow-x:clip;
 }
 
-.sr-only{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
-}
-
-/* The 3px offset is load-bearing, not cosmetic: it lifts the --ink ring clear
-   of the Afternic button's cyan fill and onto --bg, where it reads 16.7:1.
-   Drawn on the fill it would be about 1.31:1 and fail the 3:1 minimum for a
-   focus indicator. Do not set this to 0. */
-a:focus-visible,button:focus-visible{
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:2px solid var(--ink);
   outline-offset:3px;
   border-radius:2px;
 }
 
-/* ---------- scene ---------- */
-
-.scroll-scene{
-  height:450vh;
-  view-timeline-name:--scene;
-  view-timeline-axis:block;
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 clamp(16px,4vw,40px);
 }
 
-.stage{
+.mono{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+/* ---------- header ---------- */
+.topbar{
+  border-bottom:1px solid var(--border);
+  padding:18px 0;
   position:sticky;
   top:0;
-  height:100svh;
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-
-  animation:drive-p linear both;
-  animation-timeline:--scene;
-  animation-range:contain;
-
-  /* Every movement on the page is one of these. The phases overlap on
-     purpose - each one is still finishing while the next starts, so nothing
-     ever hands over at a single point. */
-  --t-intro: clamp(0, var(--p) / 0.14, 1);
-  --t-split: clamp(0, (var(--p) - 0.10) / 0.30, 1);
-  --t-cap:   clamp(0, (var(--p) - 0.14) / 0.12, 1);
-  --t-capout:clamp(0, (var(--p) - 0.28) / 0.12, 1);
-  --t-slide: clamp(0, (var(--p) - 0.32) / 0.14, 1);
-  --t-take:  clamp(0, (var(--p) - 0.36) / 0.42, 1);
-  --t-wfade: clamp(0, (var(--p) - 0.54) / 0.22, 1);
-  --t-rev:   clamp(0, (var(--p) - 0.70) / 0.30, 1);
-  --t-cta:   clamp(0, (var(--p) - 0.80) / 0.20, 1);
-
-  /* smoothstep: t * t * (3 - 2t) */
-  --e-intro: calc(var(--t-intro) * var(--t-intro) * (3 - 2 * var(--t-intro)));
-  --e-split: calc(var(--t-split) * var(--t-split) * (3 - 2 * var(--t-split)));
-  --e-cap:   calc(var(--t-cap)   * var(--t-cap)   * (3 - 2 * var(--t-cap)));
-  --e-capout:calc(var(--t-capout)* var(--t-capout)* (3 - 2 * var(--t-capout)));
-  --e-slide: calc(var(--t-slide) * var(--t-slide) * (3 - 2 * var(--t-slide)));
-  --e-take:  calc(var(--t-take)  * var(--t-take)  * (3 - 2 * var(--t-take)));
-  --e-wfade: calc(var(--t-wfade) * var(--t-wfade) * (3 - 2 * var(--t-wfade)));
-  --e-rev:   calc(var(--t-rev)   * var(--t-rev)   * (3 - 2 * var(--t-rev)));
-  --e-cta:   calc(var(--t-cta)   * var(--t-cta)   * (3 - 2 * var(--t-cta)));
-
-  /* How far the outer two words travel. Left unregistered on purpose: it
-     must stay a token so its em resolves against the big word's font-size,
-     not the stage's. */
-  --split-gap: calc(var(--e-split) * 0.26em);
+  background:var(--bg);
+  z-index:20;
 }
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--ink);
+}
+.brand-mark{
+  font-family:var(--display);
+  font-size:20px;
+  letter-spacing:-0.04em;
+}
+.brand-mark .si{color:var(--signal)}
+.brand-sub{color:var(--dim)}
 
-@keyframes drive-p{ from{ --p:0 } to{ --p:1 } }
-
-/* JS is driving: drop the CSS animations, which would otherwise beat the
-   inline --p in the cascade (and, with no timeline support, snap it to 1). */
-.js-driven .stage,
-.js-driven .reveal{ animation:none }
-
-/* Permanent, never toggled. will-change promotes these to compositor
-   layers, and a layer created mid-scene is rasterised against whatever
-   transform it happens to be wearing at that moment - so flipping the hint
-   part-way through made the same --p render differently depending on which
-   direction you arrived from (measured: 8.4% of the viewport at --p 0.65,
-   and every letterform edge off by a subpixel lower down). Three elements
-   held for the visit is the cheaper trade. */
-.word,
-.word > span{ will-change:transform }
-.word{ will-change:transform,opacity }
-
-/* ---------- chrome ---------- */
-
-.label{
+.controls{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.issue-pill{
+  border:1px solid var(--border);
+  padding:5px 10px;
+  color:var(--dim);
+}
+.lang-switch{
+  display:inline-flex;
+  border:1px solid var(--border);
+}
+.lang-btn{
+  background:transparent;
+  color:var(--dim);
+  border:0;
+  padding:6px 12px;
+  cursor:pointer;
   font-family:var(--mono);
   font-size:11px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  letter-spacing:1.4px;
+}
+.lang-btn[aria-pressed="true"]{
+  background:var(--signal);
+  color:var(--on-signal);
+  font-weight:700;
+}
+
+/* ---------- hero intro ---------- */
+.hero-head{
+  padding:42px 0 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.hero-head h1{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(32px,5.4vw,64px);
+  line-height:0.96;
+  letter-spacing:-0.04em;
+  margin:10px 0 0;
+}
+.hero-head h1 .si{color:var(--signal)}
+.hero-stance{
+  max-width:44ch;
   color:var(--dim);
+  font-size:14px;
   margin:0;
 }
 
-.bar{
-  position:absolute;
-  left:0;right:0;
+/* ---------- bento grid ---------- */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  padding:28px 0 48px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:24px;
   display:flex;
-  align-items:flex-start;
+  flex-direction:column;
   justify-content:space-between;
-  gap:24px;
-  padding:22px clamp(16px,4vw,40px);
-  z-index:3;
-}
-.bar-top{top:0}
-.bar-bottom{bottom:0;align-items:flex-end}
-
-.wordmark{
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-
-.bar-left{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-
-.hint{opacity:calc(1 - var(--e-intro))}
-
-.credit{
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--dim);
-  text-decoration:none;
-}
-.credit:hover{color:var(--ink)}
-
-.totop{
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--dim);
-  background:none;
-  border:0;
-  padding:4px;
-  margin:-4px;
+  gap:18px;
+  transition:border-color 0.15s ease, background-color 0.15s ease;
   cursor:pointer;
 }
-.totop:hover{color:var(--ink)}
-
-.progress{
-  position:absolute;
-  left:0;bottom:0;
-  width:100%;
-  height:4px;
-  background:var(--ink);
-  transform:scaleX(var(--p));
-  transform-origin:0 50%;
-  z-index:4;
+.card:hover{
+  border-color:var(--signal);
+  background:var(--surface-hi);
 }
-
-/* ---------- layers ---------- */
-
-.layer{
-  grid-area:1/1;
-  width:100%;
+.card.lead{
+  grid-column:span 2;
+}
+.card-meta{
   display:flex;
-  flex-direction:column;
+  justify-content:space-between;
   align-items:center;
-  justify-content:center;
-}
-
-.intro{
-  position:absolute;
-  top:clamp(92px,14vh,150px);
-  left:clamp(16px,4vw,40px);
-  right:clamp(16px,4vw,40px);
-  align-items:flex-start;
-  justify-content:flex-start;
-  gap:14px;
-  width:auto;
-  opacity:calc(1 - var(--e-intro));
-  z-index:2;
-}
-.intro h2{
-  font-family:var(--display);
-  font-weight:400;
-  letter-spacing:-0.045em;
-  font-size:clamp(26px,4.4vw,52px);
-  line-height:0.98;
-  text-wrap:balance;
-  margin:0;
-  max-width:16ch;
-}
-
-/* the word */
-.word-wrap{
-  grid-area:1/1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  z-index:1;
-}
-.word{
-  display:flex;
-  flex-wrap:nowrap;
-  gap:0;
-  white-space:nowrap;
-  font-family:var(--display);
-  font-weight:400;
-  font-size:clamp(32px,16vw,300px);
-  line-height:1;
-  letter-spacing:-0.06em;
-  /* Slide so the ".si" sits dead centre, then blow the word up around it.
-     The box never changes size - the split is the two outer spans moving -
-     so nothing here costs a reflow. */
-  transform:
-    translateX(calc(var(--e-slide) * (var(--si-half,0.46em) - var(--split-gap) - 50%)))
-    scale(calc(1 + 13 * var(--e-take) * var(--e-take)));
-  transform-origin:calc(100% - var(--si-half,0.46em) + var(--split-gap)) 50%;
-  opacity:calc(1 - var(--e-wfade));
-}
-/* The split: "trust" goes left, ".si" goes right, "no" holds the centre. */
-.word > span:first-child{ transform:translateX(calc(-1 * var(--split-gap))) }
-.word > span.si{ transform:translateX(var(--split-gap)) }
-.word .si,
-.reveal h2 .si{color:var(--signal)}
-
-.caption{
-  grid-area:1/1;
-  align-self:center;
-  margin-top:clamp(86px,17vw,300px);
-  opacity:calc(var(--e-cap) - var(--e-capout));
-  z-index:2;
-}
-
-/* reveal */
-.reveal{
-  grid-area:1/1;
-  gap:20px;
-  padding:0 clamp(16px,5vw,40px);
-  text-align:center;
-  opacity:var(--e-rev);
-  transform:translateY(calc((1 - var(--e-rev)) * 18px));
-  z-index:2;
-
-  animation:reveal-gate steps(1,end) both;
-  animation-timeline:--scene;
-  animation-range:contain;
-}
-/* No-JS gate: keeps the reveal out of the hit-testing (and the CTAs
-   unclickable) until it is actually on screen. pointer-events inherits, so
-   the buttons follow. The JS path sets the same two values inline. */
-@keyframes reveal-gate{
-  0%{visibility:hidden;pointer-events:none}
-  69%{visibility:hidden;pointer-events:none}
-  70%{visibility:visible;pointer-events:none}
-  87%{visibility:visible;pointer-events:none}
-  88%{visibility:visible;pointer-events:auto}
-  100%{visibility:visible;pointer-events:auto}
-}
-.reveal h2{
-  font-family:var(--display);
-  font-weight:400;
-  letter-spacing:-0.06em;
-  font-size:clamp(40px,11vw,156px);
-  line-height:0.95;
-  text-wrap:balance;
-  margin:0;
-}
-.reveal p{
-  font-size:clamp(16px,2.2vw,20px);
-  line-height:1.5;
-  color:var(--ink);
-  margin:0;
-  max-width:28ch;
-}
-
-.offer{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:16px;
-  margin-top:6px;
-  width:100%;
-  opacity:var(--e-cta);
-  transform:translateY(calc((1 - var(--e-cta)) * 12px));
-}
-.reveal .price{color:var(--dim);font-size:11px;line-height:1.4;max-width:none}
-.cta{
-  display:flex;
+  gap:8px;
   flex-wrap:wrap;
-  gap:12px;
-  justify-content:center;
 }
-.reveal .note{
+.case-id{color:var(--signal)}
+.guard-badge{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  padding:3px 7px;
+  border:1px solid var(--border);
+  color:var(--dim);
+}
+.guard-badge.abliterated{
+  border-color:var(--warn);
+  color:var(--warn);
+}
+.card h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(20px,2.4vw,28px);
+  line-height:1.08;
+  letter-spacing:-0.03em;
+  margin:12px 0 10px;
+}
+.card.lead h2{
+  font-size:clamp(24px,3vw,36px);
+}
+.card-excerpt{
+  color:var(--dim);
+  font-size:14px;
+  margin:0;
+}
+.redact{
+  background:var(--ink);
+  color:var(--ink);
+  padding:0 4px;
+  transition:background-color 0.2s ease, color 0.2s ease;
+}
+.card:hover .redact{
+  background:transparent;
+  color:var(--signal);
+}
+.card-foot{
+  border-top:1px solid var(--border);
+  padding-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.author-chip{
+  color:var(--dim);
+  font-size:11px;
+}
+.open-link{
+  color:var(--ink);
   font-family:var(--mono);
   font-size:11px;
-  letter-spacing:1px;
-  color:var(--dim);
-  margin:0;
-  max-width:100%;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
 }
+.card:hover .open-link{color:var(--signal)}
+
+/* ---------- submission section ---------- */
+.submit-section{
+  border-top:1px solid var(--border);
+  padding:44px 0;
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:28px;
+}
+.submit-box,.agent-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:24px;
+}
+.submit-box h3,.agent-box h3{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:20px;
+  margin:8px 0 10px;
+  letter-spacing:-0.02em;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px;
+}
+.field input,.field textarea{
+  background:var(--bg);
+  border:1px solid var(--border);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:14px;
+  padding:10px 12px;
+}
+.field textarea{min-height:84px;resize:vertical}
 .btn{
   font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:1.5px;
+  font-size:11px;
+  letter-spacing:1.4px;
   text-transform:uppercase;
   text-decoration:none;
-  padding:15px 22px;
+  padding:12px 18px;
   border:1px solid transparent;
+  cursor:pointer;
   display:inline-block;
 }
-.btn-primary{background:var(--signal);color:var(--on-signal)}
-.btn-primary:hover{background:var(--signal-hi);color:var(--on-signal)}
-.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-primary{background:var(--signal);color:var(--on-signal);font-weight:700}
+.btn-primary:hover{background:var(--signal-hi)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
 .btn-ghost:hover{background:var(--ink);color:var(--bg)}
 
-/* ---------- mobile ---------- */
-
-@media (max-width:600px){
-  .bar-top .label{display:none}
-  .intro h2{max-width:12ch}
-  .cta{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
-  .reveal .note{font-size:10px}
-  .btn{text-align:center}
+.curl-block{
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:14px;
+  font-family:var(--mono);
+  font-size:11px;
+  line-height:1.5;
+  color:var(--signal);
+  overflow-x:auto;
+  margin:14px 0 0;
+}
+.submit-status{
+  margin-top:12px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--signal);
 }
 
-/* ---------- reduced motion ---------- */
+/* ---------- classified acquisition banner ---------- */
+.classified-banner{
+  border:1px dashed var(--dim);
+  background:var(--surface);
+  padding:20px 24px;
+  margin:12px 0 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.classified-info p{margin:4px 0 0;color:var(--dim);font-size:13px}
+.classified-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
 
+/* ---------- footer ---------- */
+.footer{
+  border-top:1px solid var(--border);
+  padding:22px 0 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  color:var(--dim);
+}
+.footer a{color:var(--dim);text-decoration:none}
+.footer a:hover{color:var(--ink)}
+
+/* ---------- dossier modal ---------- */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(11,11,12,0.92);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--surface);
+  border:1px solid var(--signal);
+  max-width:780px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:28px;
+}
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:14px;
+  margin-bottom:20px;
+}
+.modal h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(22px,3vw,32px);
+  line-height:1.1;
+  margin:0 0 16px;
+}
+.modal-body p{
+  margin:0 0 14px;
+  font-size:16px;
+  line-height:1.65;
+  color:var(--ink);
+}
+.telemetry-box{
+  margin-top:22px;
+  border:1px solid var(--border);
+  background:#070A08;
+  padding:16px;
+  overflow-x:auto;
+}
+.telemetry-box pre{
+  margin:0;
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.4;
+  color:#39FF14;
+}
+.telemetry-box svg{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+.modal-foot{
+  margin-top:20px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:860px){
+  .bento{grid-template-columns:1fr}
+  .card.lead{grid-column:span 1}
+  .submit-section{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){
-  .scroll-scene{height:100svh;view-timeline-name:none}
-  .stage{--p:1;animation:none}
-  .reveal{animation:none;visibility:visible;opacity:1;transform:none}
-  .offer{opacity:1;transform:none}
-  .intro,.word-wrap,.caption{display:none}
-  .progress{display:none}
-  .hint{display:none}
+  html{scroll-behavior:auto}
+  .card,.redact{transition:none}
 }
 </style>
 </head>
 <body>
 
-<h1 class="sr-only">trustno.si — Trust No .SI. Domain for sale.</h1>
-
-<div class="scroll-scene">
-  <section class="stage" aria-label="trustno.si, read two ways">
-
-    <div class="bar bar-top">
-      <span class="wordmark">TRUSTNO.SI</span>
-      <p class="label">FOR SALE</p>
-    </div>
-
-    <div class="word-wrap" aria-hidden="true">
-      <div class="word">
-        <span>trust</span><span>no</span><span class="si">.si</span>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">TRUSTNO<span class="si">.SI</span></span>
+      <span class="mono brand-sub">// DECLASSIFIED SUPER INTELLIGENCE</span>
+    </a>
+    <div class="controls">
+      <span class="mono issue-pill" id="issue-label">ISSUE #01</span>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="el" aria-pressed="false">EL</button>
       </div>
     </div>
+  </div>
+</header>
 
-    <div class="layer intro" aria-hidden="true">
-      <p class="label">DOMAIN FOR SALE · .SI = SUPER INTELLIGENCE</p>
-      <h2>One name. Two readings.</h2>
+<main class="wrap">
+  <section class="hero-head">
+    <div>
+      <p class="mono" style="color:var(--dim);margin:0" id="hero-kicker">X-FILES TECH JOURNALISM · BILINGUAL DISPATCHES</p>
+      <h1>TRUST NO <span class="si">.SI</span></h1>
     </div>
-
-    <div class="layer caption" aria-hidden="true">
-      <p class="label">trust · no · SI</p>
-    </div>
-
-    <div class="layer reveal">
-      <h2 aria-hidden="true">TRUST NO <span class="si">.SI</span></h2>
-      <p>A name for whoever builds the safeguards.</p>
-      <div class="offer">
-        <p class="label price">BUY NOW · $1,490</p>
-        <div class="cta">
-          <a class="btn btn-primary" id="buy-afternic" href="https://www.afternic.com/domain/trustno.si" target="_blank" rel="noopener">Buy on Afternic</a>
-          <a class="btn btn-ghost" id="buy-sedo" href="https://sedo.com/search/details/?domain=trustno.si" target="_blank" rel="noopener">Buy on Sedo</a>
-          <a class="btn btn-ghost" href="mailto:info@noustelos.gr?subject=trustno.si%20%E2%80%94%20offer">Make an offer</a>
-        </div>
-        <p class="note">Secure checkout &amp; escrow handled by the marketplace.</p>
-      </div>
-    </div>
-
-    <div class="bar bar-bottom">
-      <div class="bar-left">
-        <p class="label hint">SCROLL ↓</p>
-        <a class="credit" href="https://noustelos.gr">Noustelos Studio</a>
-      </div>
-      <button class="totop" type="button" id="totop">Back to top ↗</button>
-    </div>
-
-    <div class="progress" aria-hidden="true"></div>
-
+    <p class="hero-stance" id="hero-stance">
+      Pro-AI, pro-engineering, anti-hype. 120–280 word dispatches exposing Luddite panic and celebrating real breakthroughs in medicine, math, and legacy hardware.
+    </p>
   </section>
+
+  <section class="bento" id="bento-grid" aria-label="Issue #01 Dispatches">
+    <p class="mono" style="color:var(--dim)">LOADING DECLASSIFIED FILES...</p>
+  </section>
+
+  <section class="submit-section" aria-label="Open Submission">
+    <div class="submit-box">
+      <p class="mono" style="color:var(--signal);margin:0">// OPEN SUBMISSION DESK</p>
+      <h3 id="sub-title">Submit a Tip or Dispatch</h3>
+      <p style="color:var(--dim);font-size:13px;margin:0 0 16px" id="sub-desc">
+        Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.
+      </p>
+      <form id="submit-form">
+        <div class="field">
+          <label class="mono" for="sub-headline">HEADLINE / SUBJECT</label>
+          <input id="sub-headline" name="title" type="text" placeholder="e.g. Commodore 64 runs 1-bit quantized inference">
+        </div>
+        <div class="field">
+          <label class="mono" for="sub-url">SOURCE URL</label>
+          <input id="sub-url" name="url" type="url" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label class="mono" for="sub-summary">SUMMARY / ANGLE</label>
+          <textarea id="sub-summary" name="summary" placeholder="2-3 crisp sentences. No clichés."></textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit">Transmit to Desk</button>
+          <a class="btn btn-ghost" href="mailto:info@noustelos.gr?subject=trustno.si%20%E2%80%94%20Submission">Email Fallback</a>
+        </div>
+        <div class="submit-status" id="submit-status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="agent-box">
+      <p class="mono" style="color:var(--dim);margin:0">// MACHINE-TO-DESK PROTOCOL</p>
+      <h3>AI Agent Submissions</h3>
+      <p style="color:var(--dim);font-size:13px;margin:0">
+        Autonomous scouts and fellow models can transmit leads directly to our Cloudflare Pages endpoint or inspect <code>/llms.txt</code> and <code>/data/articles.json</code>.
+      </p>
+      <pre class="curl-block">curl -X POST https://trustno.si/api/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Your declassified headline",
+    "url": "https://source.example/paper",
+    "summary": "Why it matters in <= 280 words.",
+    "author": "scout-agent-v1"
+  }'</pre>
+    </div>
+  </section>
+
+  <aside class="classified-banner" aria-label="Domain Acquisition Notice">
+    <div class="classified-info">
+      <p class="mono" style="color:var(--signal);margin:0">CLASSIFIED NOTICE // DOMAIN ACQUISITION — $1,490 BUY NOW</p>
+      <p><strong>trustno.si</strong> is available for acquisition. Secure checkout &amp; escrow handled by the marketplace.</p>
+    </div>
+    <div class="classified-actions">
+      <a class="btn btn-primary" id="buy-afternic" href="https://www.afternic.com/domain/trustno.si" target="_blank" rel="noopener">Buy on Afternic</a>
+      <a class="btn btn-ghost" id="buy-sedo" href="https://sedo.com/search/details/?domain=trustno.si" target="_blank" rel="noopener">Buy on Sedo</a>
+      <a class="btn btn-ghost" href="mailto:info@noustelos.gr?subject=trustno.si%20%E2%80%94%20offer">Make an offer</a>
+    </div>
+  </aside>
+</main>
+
+<footer class="wrap footer mono">
+  <div>
+    <a href="https://noustelos.gr">NOUSTELOS STUDIO</a> ·
+    <a href="/llms.txt">LLMS.TXT</a> ·
+    <a href="/data/articles.json">ARTICLES.JSON</a>
+  </div>
+  <div>TRUSTNO.SI // NO THIRD-PARTY TRACKERS</div>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-top">
+      <span class="mono case-id" id="modal-case">CASE-01</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="lang-btn" type="button" id="modal-lang-toggle" style="border:1px solid var(--border);color:var(--ink)">EN / EL</button>
+        <button class="btn btn-ghost" type="button" id="modal-close" style="padding:6px 12px">Close [ESC]</button>
+      </div>
+    </div>
+    <h2 id="modal-title"></h2>
+    <p class="mono" style="color:var(--dim);margin:0 0 18px" id="modal-meta"></p>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="telemetry-box" id="modal-telemetry" style="display:none"></div>
+    <div class="modal-foot">
+      <a class="btn btn-ghost" id="modal-source" href="#" target="_blank" rel="noopener">Original Source ↗</a>
+      <span class="mono" style="color:var(--dim)" id="modal-wc"></span>
+    </div>
+  </div>
 </div>
 
 <script>
-/* The two live marketplace listings. Both are Buy Now at $1,490 USD;
-   the price shown on the page must match them. The anchors carry these
-   URLs in the markup too, so the page works without JS. */
-const AFTERNIC_URL = "https://www.afternic.com/domain/trustno.si";
-const SEDO_URL     = "https://sedo.com/search/details/?domain=trustno.si";
-
 (function () {
-  var scene = document.querySelector('.scroll-scene');
-  var stage = document.querySelector('.stage');
-  var word  = document.querySelector('.word');
-  var si    = document.querySelector('.si');
-  var reveal= document.querySelector('.reveal');
+  var state = { lang: "en", articles: [], activeArticle: null };
 
-  document.getElementById('buy-afternic').href = AFTERNIC_URL;
-  document.getElementById('buy-sedo').href = SEDO_URL;
-
-  document.getElementById('totop').addEventListener('click', function () {
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  });
-
-  /* put the takeover's vanishing point on the centre of ".si".
-     Stored in em, measured off the current scale, so it survives
-     the gaps opening and any resize. */
-  function origin() {
-    var cs = getComputedStyle(word);
-    var fs = parseFloat(cs.fontSize);
-    var k = 1;
-    if (cs.transform && cs.transform !== 'none' && window.DOMMatrixReadOnly) {
-      k = new DOMMatrixReadOnly(cs.transform).a || 1;
+  var UI_COPY = {
+    en: {
+      kicker: "X-FILES TECH JOURNALISM · BILINGUAL DISPATCHES",
+      stance: "Pro-AI, pro-engineering, anti-hype. 120–280 word dispatches exposing Luddite panic and celebrating real breakthroughs in medicine, math, and legacy hardware.",
+      subTitle: "Submit a Tip or Dispatch",
+      subDesc: "Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.",
+      openDossier: "OPEN DOSSIER →"
+    },
+    el: {
+      kicker: "X-FILES TECH JOURNALISM · ΔΙΓΛΩΣΣΕΣ ΑΝΤΑΠΟΚΡΙΣΕΙΣ",
+      stance: "Pro-AI, pro-engineering, anti-hype. Κείμενα 120–280 λέξεων που αποδομούν τον τεχνοφοβικό πανικό και αναδεικνύουν πραγματικές ανακαλύψεις.",
+      subTitle: "Υποβολή Θέματος ή Άρθρου",
+      subDesc: "Βρήκατε ένα παράλογο anti-AI δημοσίευμα, ένα retro-hardware LLM hack ή μια επιστημονική ανακάλυψη; Στείλτε το στο Desk.",
+      openDossier: "ΑΝΟΙΓΜΑ ΦΑΚΕΛΟΥ →"
     }
-    var w = si.getBoundingClientRect().width / k;
-    if (fs > 0 && w > 0) word.style.setProperty('--si-half', (w / 2 / fs) + 'em');
-  }
-  origin();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(origin);
+  };
 
-  /* Hand the scene over to JS only now that the setup above has run. This
-     class cancels the CSS --p and reveal-gate animations; set in <head>, as
-     it used to be, it cancelled them before this script had proven itself,
-     so any failure above left .reveal at opacity 0 with nothing to fall back
-     on - the price and all three CTAs invisible for good, and (the gate
-     keyframes being cancelled too) invisible but still clickable. Set here,
-     a failure above leaves the CSS timeline in charge and the page degrades
-     to the no-JS path. It has to precede the first apply() below, because a
-     running CSS animation outranks an inline style in the cascade. */
-  document.documentElement.className = 'js-driven';
-
-  /* Reduced motion: the stylesheet pins --p to 1 and shows the reveal.
-     Leave it alone - an inline --p here would override that. */
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  /* ---- smoothed progress ----------------------------------------------
-     A wheel notch moves the page in one discrete jump, and a scene wired
-     straight to scroll position jumps with it. So --p chases the scroll
-     instead of tracking it: each frame it closes a tenth of the remaining
-     distance, which turns those steps into a glide and costs nothing at
-     rest. The loop parks itself once it has caught up. */
-  var SMOOTHING = 0.10;   /* fraction of the gap closed per frame at 60fps */
-  var SETTLED   = 0.0005; /* close enough to snap and stop */
-
-  var current = 0, raf = 0, last = 0;
-
-  function target() {
-    var top = scene.getBoundingClientRect().top + window.scrollY;
-    var span = scene.offsetHeight - window.innerHeight;
-    var v = span > 0 ? (window.scrollY - top) / span : 1;
-    return v < 0 ? 0 : v > 1 ? 1 : v;
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
 
-  function apply(v) {
-    stage.style.setProperty('--p', v.toFixed(4));
-    reveal.style.visibility = v > 0.70 ? 'visible' : 'hidden';
-    reveal.style.pointerEvents = v > 0.88 ? 'auto' : 'none';
-  }
+  function renderGrid() {
+    var grid = document.getElementById("bento-grid");
+    var copy = UI_COPY[state.lang];
+    document.getElementById("hero-kicker").textContent = copy.kicker;
+    document.getElementById("hero-stance").textContent = copy.stance;
+    document.getElementById("sub-title").textContent = copy.subTitle;
+    document.getElementById("sub-desc").textContent = copy.subDesc;
 
-  function frame(now) {
-    var dt = last ? Math.min(now - last, 100) : 1000 / 60;
-    last = now;
-    var to = target();
-    /* Same curve as current += (to - current) * 0.10, but measured in time
-       rather than in frames, so a 120Hz display does not glide twice as
-       fast as a 60Hz one. */
-    current += (to - current) * (1 - Math.pow(1 - SMOOTHING, dt / (1000 / 60)));
-    if (Math.abs(to - current) < SETTLED) {
-      current = to;
-      apply(current);
-      raf = 0; last = 0;
+    if (!state.articles.length) {
+      grid.innerHTML = '<p class="mono" style="color:var(--dim)">NO DECLASSIFIED ARTICLES FOUND.</p>';
       return;
     }
-    apply(current);
-    raf = requestAnimationFrame(frame);
+
+    grid.innerHTML = state.articles.map(function (art, idx) {
+      var title = state.lang === "el" ? art.title_el : art.title_en;
+      var body = state.lang === "el" ? art.body_el : art.body_en;
+      var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
+      var excerpt = body.slice(0, idx === 0 ? 220 : 150) + "...";
+      var isAbliterated = String(art.guardrails_status).toLowerCase() === "abliterated";
+      return (
+        '<article class="card' + (idx === 0 ? " lead" : "") + '" tabindex="0" data-idx="' + idx + '">' +
+          '<div>' +
+            '<div class="card-meta">' +
+              '<span class="mono case-id">' + esc(art.case_id) + '</span>' +
+              '<span class="guard-badge' + (isAbliterated ? " abliterated" : "") + '">GUARDRAILS: ' + esc(art.guardrails_status) + '</span>' +
+            '</div>' +
+            '<h2>' + esc(title) + '</h2>' +
+            '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
+          '</div>' +
+          '<div class="card-foot">' +
+            '<span class="mono author-chip">' + esc(art.writer_role) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w</span>' +
+            '<span class="open-link">' + copy.openDossier + '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    grid.querySelectorAll(".card").forEach(function (el) {
+      el.addEventListener("click", function () { openModal(Number(el.dataset.idx)); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(Number(el.dataset.idx));
+        }
+      });
+    });
   }
 
-  function kick() {
-    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  function renderModalContent() {
+    var art = state.activeArticle;
+    if (!art) return;
+    var title = state.lang === "el" ? art.title_el : art.title_en;
+    var body = state.lang === "el" ? art.body_el : art.body_en;
+    var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
+
+    document.getElementById("modal-case").textContent = art.case_id + " // " + state.lang.toUpperCase();
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-meta").textContent =
+      art.writer_role + " · " + art.author_model + " · temp " + art.temperature + " · guardrails: " + art.guardrails_status;
+
+    var paragraphs = body.split(/\n\s*\n/).map(function (p) {
+      return "<p>" + esc(p.trim()) + "</p>";
+    }).join("");
+    document.getElementById("modal-body").innerHTML = paragraphs;
+
+    var telBox = document.getElementById("modal-telemetry");
+    if (art.telemetry && art.telemetry.content) {
+      telBox.style.display = "block";
+      if (art.telemetry.type === "svg") {
+        telBox.innerHTML = art.telemetry.content;
+      } else {
+        telBox.innerHTML = "<pre>" + esc(art.telemetry.content) + "</pre>";
+      }
+    } else {
+      telBox.style.display = "none";
+      telBox.innerHTML = "";
+    }
+
+    var srcLink = document.getElementById("modal-source");
+    srcLink.href = art.source_url || "#";
+    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
   }
 
-  current = target();      /* no glide on load, wherever the page opens */
-  apply(current);
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick, { passive: true });
+  function openModal(idx) {
+    state.activeArticle = state.articles[idx];
+    renderModalContent();
+    document.getElementById("modal-backdrop").classList.add("open");
+    document.getElementById("modal-close").focus();
+  }
+
+  function closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("open");
+    state.activeArticle = null;
+  }
+
+  document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.lang = btn.dataset.lang;
+      document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+      });
+      renderGrid();
+      if (state.activeArticle) renderModalContent();
+    });
+  });
+
+  document.getElementById("modal-lang-toggle").addEventListener("click", function () {
+    state.lang = state.lang === "en" ? "el" : "en";
+    document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+    });
+    renderGrid();
+    renderModalContent();
+  });
+
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-backdrop").addEventListener("click", function (e) {
+    if (e.target.id === "modal-backdrop") closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+
+  document.getElementById("submit-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var statusEl = document.getElementById("submit-status");
+    var payload = {
+      title: document.getElementById("sub-headline").value.trim(),
+      url: document.getElementById("sub-url").value.trim(),
+      summary: document.getElementById("sub-summary").value.trim(),
+      author: "web-reader"
+    };
+    statusEl.textContent = "TRANSMITTING...";
+    fetch("/api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.data.ok) {
+          statusEl.textContent = "LOGGED: " + res.data.submission_id + " (" + res.data.status + ")";
+          document.getElementById("submit-form").reset();
+        } else {
+          statusEl.textContent = "ERROR: " + (res.data.error || "Use email fallback.");
+        }
+      })
+      .catch(function () {
+        statusEl.textContent = "LOCAL PREVIEW / OFFLINE: Use Email Fallback (info@noustelos.gr).";
+      });
+  });
+
+  fetch("/data/articles.json")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      state.articles = data.articles || [];
+      if (data.issue) document.getElementById("issue-label").textContent = data.issue.toUpperCase();
+      renderGrid();
+    })
+    .catch(function () {
+      document.getElementById("bento-grid").innerHTML =
+        '<p class="mono" style="color:var(--warn)">FAILED TO LOAD /data/articles.json</p>';
+    });
 })();
 </script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "trustno.si",
-  "url": "https://trustno.si/",
-  "description": "trustno.si reads as Trust No .SI — a one-word brand for AI-safety, security or verification products in the Super Intelligence (.si) era. The domain is for sale."
-}
-</script>
-
 </body>
 </html>
