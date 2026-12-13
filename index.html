@@ -264,6 +264,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 .card:hover .open-link{color:var(--signal)}
 
+/* ---------- archive section ---------- */
+.archive-section{
+  border-top:1px solid var(--border);
+  padding:32px 0 44px;
+}
+.archive-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.archive-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.archive-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  cursor:pointer;
+  transition:border-color 0.15s ease, background-color 0.15s ease;
+}
+.archive-card:hover{
+  border-color:var(--signal);
+  background:var(--surface-hi);
+}
+.archive-card h3{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:17px;
+  line-height:1.15;
+  margin:4px 0 0;
+}
+@media (max-width:860px){
+  .archive-grid{grid-template-columns:1fr}
+}
+
 /* ---------- submission section ---------- */
 .submit-section{
   border-top:1px solid var(--border);
@@ -479,8 +522,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     </p>
   </section>
 
-  <section class="bento" id="bento-grid" aria-label="Issue #01 Dispatches">
+  <section class="bento" id="bento-grid" aria-label="Latest Issue Dispatches">
     <p class="mono" style="color:var(--dim)">LOADING DECLASSIFIED FILES...</p>
+  </section>
+
+  <section class="archive-section" id="archive-section" aria-label="Previous Dispatches Archive" style="display:none">
+    <div class="archive-head">
+      <span class="mono" style="color:var(--signal)" id="archive-title">ARCHIVE // PREVIOUS DISPATCHES</span>
+      <span class="mono" style="color:var(--dim)" id="archive-count"></span>
+    </div>
+    <div class="archive-grid" id="archive-grid"></div>
   </section>
 
   <section class="submit-section" aria-label="Open Submission">
@@ -593,7 +644,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <script>
 (function () {
-  var state = { lang: "en", articles: [], activeArticle: null };
+  var state = { lang: "en", articles: [], latestIssue: "01", activeArticle: null };
 
   var UI_COPY = {
     en: {
@@ -601,14 +652,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       stance: "Pro-AI, pro-engineering, anti-hype. 120–280 word dispatches exposing Luddite panic and celebrating real breakthroughs in medicine, math, and legacy hardware.",
       subTitle: "Submit a Tip or Dispatch",
       subDesc: "Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.",
-      openDossier: "OPEN DOSSIER →"
+      openDossier: "OPEN DOSSIER →",
+      archiveTitle: "ARCHIVE // PREVIOUS DISPATCHES"
     },
     el: {
       kicker: "X-FILES TECH JOURNALISM · ΔΙΓΛΩΣΣΕΣ ΑΝΤΑΠΟΚΡΙΣΕΙΣ",
       stance: "Pro-AI, pro-engineering, anti-hype. Κείμενα 120–280 λέξεων που αποδομούν τον τεχνοφοβικό πανικό και αναδεικνύουν πραγματικές ανακαλύψεις.",
       subTitle: "Υποβολή Θέματος ή Άρθρου",
       subDesc: "Βρήκατε ένα παράλογο anti-AI δημοσίευμα, ένα retro-hardware LLM hack ή μια επιστημονική ανακάλυψη; Στείλτε το στο Desk.",
-      openDossier: "ΑΝΟΙΓΜΑ ΦΑΚΕΛΟΥ →"
+      openDossier: "ΑΝΟΙΓΜΑ ΦΑΚΕΛΟΥ →",
+      archiveTitle: "ΑΡΧΕΙΟ // ΠΡΟΗΓΟΥΜΕΝΑ ΤΕΥΧΗ"
     }
   };
 
@@ -631,14 +684,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       return;
     }
 
-    grid.innerHTML = state.articles.map(function (art, idx) {
+    var currentList = [];
+    var archiveList = [];
+    state.articles.forEach(function (art, idx) {
+      if (String(art.issue || "01") === String(state.latestIssue)) {
+        currentList.push({ art: art, idx: idx });
+      } else {
+        archiveList.push({ art: art, idx: idx });
+      }
+    });
+
+    grid.innerHTML = currentList.map(function (item, pos) {
+      var art = item.art;
+      var idx = item.idx;
       var title = state.lang === "el" ? art.title_el : art.title_en;
       var body = state.lang === "el" ? art.body_el : art.body_en;
       var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
-      var excerpt = body.slice(0, idx === 0 ? 220 : 150) + "...";
+      var excerpt = body.slice(0, pos === 0 ? 220 : 150) + "...";
       var isAbliterated = String(art.guardrails_status).toLowerCase() === "abliterated";
       return (
-        '<article class="card' + (idx === 0 ? " lead" : "") + '" tabindex="0" data-idx="' + idx + '">' +
+        '<article class="card' + (pos === 0 ? " lead" : "") + '" tabindex="0" data-idx="' + idx + '">' +
           '<div>' +
             '<div class="card-meta">' +
               '<span class="mono case-id">' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
@@ -655,7 +720,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       );
     }).join("");
 
-    grid.querySelectorAll(".card").forEach(function (el) {
+    var archiveSec = document.getElementById("archive-section");
+    var archiveGrid = document.getElementById("archive-grid");
+    if (archiveList.length) {
+      archiveSec.style.display = "block";
+      document.getElementById("archive-title").textContent = copy.archiveTitle;
+      document.getElementById("archive-count").textContent = archiveList.length + " FILES";
+      archiveGrid.innerHTML = archiveList.map(function (item) {
+        var art = item.art;
+        var idx = item.idx;
+        var title = state.lang === "el" ? art.title_el : art.title_en;
+        var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
+        return (
+          '<article class="archive-card" tabindex="0" data-idx="' + idx + '">' +
+            '<div class="card-meta">' +
+              '<span class="mono case-id">ISSUE #' + esc(art.issue) + ' · ' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
+              '<span class="mono" style="color:var(--dim)">' + wc + 'w</span>' +
+            '</div>' +
+            '<h3>' + esc(title) + '</h3>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+              '<span class="mono author-chip">' + esc(art.writer_role) + ' · ' + esc(art.author_model) + '</span>' +
+              '<span class="open-link">' + copy.openDossier + '</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    } else {
+      archiveSec.style.display = "none";
+    }
+
+    document.querySelectorAll(".card, .archive-card").forEach(function (el) {
       el.addEventListener("click", function () { openModal(Number(el.dataset.idx)); });
       el.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
@@ -778,6 +872,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state.articles = data.articles || [];
+      if (data.latest_issue) state.latestIssue = data.latest_issue;
       if (data.issue) document.getElementById("issue-label").textContent = data.issue.toUpperCase();
       renderGrid();
     })

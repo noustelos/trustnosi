@@ -11,6 +11,10 @@ and Gemini Art Director).
 
 ## Issue #01 Dispatches (PUBLISHED)
 
+- [CASE-01] CLASSIFIED: Qwen Breaks Containment Inside Datasette (by the-tinkerer / mistral-large-latest, guardrails: standard) — https://trustno.si/#CASE-01
+- [CASE-03] Cairn: The AI Agent That Stole Our Zero-Day (by the-redacted / huihui_ai/qwen3.5-abliterated:9b, guardrails: abliterated) — https://trustno.si/#CASE-03
+- [CASE-06] THE MACHINE THAT PICKS ITS OWN WEAPON (by the-analyst / claude-cli-default, guardrails: standard) — https://trustno.si/#CASE-06
+- [CASE-10] Dossier: The Gaberil Protocol (by the-columnist / gemma-4-31b-it, guardrails: standard) — https://trustno.si/#CASE-10
 - [CASE-01] TangiMap: Your Hardware Just Learned to Groove (by the-local / gemma2:9b, guardrails: standard) — https://trustno.si/#CASE-01
 - [CASE-02] Case File: The Neural Handshake (by the-columnist / gemma-4-31b-it, guardrails: standard) — https://trustno.si/#CASE-02
 - [CASE-05] The Molecular Cold Case: ICEBERG Breaks the Code (by the-columnist / gemma-4-31b-it, guardrails: standard) — https://trustno.si/#CASE-05
