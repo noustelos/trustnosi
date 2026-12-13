@@ -641,7 +641,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         '<article class="card' + (idx === 0 ? " lead" : "") + '" tabindex="0" data-idx="' + idx + '">' +
           '<div>' +
             '<div class="card-meta">' +
-              '<span class="mono case-id">' + esc(art.case_id) + '</span>' +
+              '<span class="mono case-id">' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
               '<span class="guard-badge' + (isAbliterated ? " abliterated" : "") + '">GUARDRAILS: ' + esc(art.guardrails_status) + '</span>' +
             '</div>' +
             '<h2>' + esc(title) + '</h2>' +
@@ -673,7 +673,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     var body = state.lang === "el" ? art.body_el : art.body_en;
     var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
 
-    document.getElementById("modal-case").textContent = art.case_id + " // " + state.lang.toUpperCase();
+    document.getElementById("modal-case").textContent =
+      art.case_id + (art.column_tag ? " // [" + art.column_tag + "]" : "") + " // " + state.lang.toUpperCase();
     document.getElementById("modal-title").textContent = title;
     document.getElementById("modal-meta").textContent =
       art.writer_role + " · " + art.author_model + " · temp " + art.temperature + " · guardrails: " + art.guardrails_status;
