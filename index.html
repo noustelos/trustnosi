@@ -255,6 +255,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   color:var(--dim);
   font-size:11px;
 }
+.byline-link{
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.byline-link:hover{text-decoration-thickness:2px}
 .open-link{
   color:var(--ink);
   font-family:var(--mono);
@@ -666,9 +673,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   };
 
   function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, function (c) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+
+  // Byline name: a link when the article carries author_name + an http(s)
+  // author_url, otherwise the plain writer_role (existing behaviour).
+  function bylineName(art) {
+    var url = String(art.author_url || "");
+    if (art.author_name && /^https?:\/\//i.test(url)) {
+      return '<a class="byline-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(art.author_name) + '</a>';
+    }
+    return esc(art.writer_role);
   }
 
   function renderGrid() {
@@ -713,7 +730,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<span class="mono author-chip">' + esc(art.writer_role) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w</span>' +
+            '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
         '</article>'
@@ -739,7 +756,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             '</div>' +
             '<h3>' + esc(title) + '</h3>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-              '<span class="mono author-chip">' + esc(art.writer_role) + ' · ' + esc(art.author_model) + '</span>' +
+              '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + '</span>' +
               '<span class="open-link">' + copy.openDossier + '</span>' +
             '</div>' +
           '</article>'
@@ -750,8 +767,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     }
 
     document.querySelectorAll(".card, .archive-card").forEach(function (el) {
-      el.addEventListener("click", function () { openModal(Number(el.dataset.idx)); });
+      el.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        openModal(Number(el.dataset.idx));
+      });
       el.addEventListener("keydown", function (e) {
+        if (e.target.closest("a")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openModal(Number(el.dataset.idx));
@@ -770,8 +791,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     document.getElementById("modal-case").textContent =
       art.case_id + (art.column_tag ? " // [" + art.column_tag + "]" : "") + " // " + state.lang.toUpperCase();
     document.getElementById("modal-title").textContent = title;
-    document.getElementById("modal-meta").textContent =
-      art.writer_role + " · " + art.author_model + " · temp " + art.temperature + " · guardrails: " + art.guardrails_status;
+    document.getElementById("modal-meta").innerHTML =
+      bylineName(art) + " · " + esc(art.author_model) + " · temp " + esc(art.temperature) + " · guardrails: " + esc(art.guardrails_status);
 
     var paragraphs = body.split(/\n\s*\n/).map(function (p) {
       return "<p>" + esc(p.trim()) + "</p>";
