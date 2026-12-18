@@ -678,11 +678,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     });
   }
 
+  // Only http(s) URLs may reach an href; anything else (javascript:, data:, …) is refused.
+  function isHttpUrl(url) {
+    return /^https?:\/\//i.test(String(url || ""));
+  }
+
+  // LLM-generated SVG telemetry is parsed as XML and stripped of anything
+  // executable before it touches the DOM. Returns an <svg> node, or null when
+  // the markup is not a clean SVG document (the caller then shows it as text).
+  function sanitizeSvg(markup) {
+    var doc = new DOMParser().parseFromString(String(markup || ""), "image/svg+xml");
+    var root = doc.documentElement;
+    if (!root || root.localName.toLowerCase() !== "svg" || doc.getElementsByTagName("parsererror").length) return null;
+    var BANNED = { script: 1, foreignobject: 1, iframe: 1, object: 1, embed: 1, link: 1, meta: 1, base: 1 };
+    var nodes = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
+    nodes.forEach(function (el) {
+      var tag = el.localName.toLowerCase();
+      if (el !== root && BANNED[tag]) { el.parentNode && el.parentNode.removeChild(el); return; }
+      // <set>/<animate> can retarget an href to a javascript: URL
+      if ((tag === "set" || tag.indexOf("animate") === 0) && /href/i.test(el.getAttribute("attributeName") || "")) {
+        el.parentNode && el.parentNode.removeChild(el);
+        return;
+      }
+      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+        var name = attr.name.toLowerCase();
+        if (name.indexOf("on") === 0) { el.removeAttribute(attr.name); return; }
+        if ((name === "href" || name === "xlink:href") && attr.value.trim().charAt(0) !== "#") {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    return document.importNode(root, true);
+  }
+
   // Byline name: a link when the article carries author_name + an http(s)
   // author_url, otherwise the plain writer_role (existing behaviour).
   function bylineName(art) {
     var url = String(art.author_url || "");
-    if (art.author_name && /^https?:\/\//i.test(url)) {
+    if (art.author_name && isHttpUrl(url)) {
       return '<a class="byline-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(art.author_name) + '</a>';
     }
     return esc(art.writer_role);
@@ -802,8 +835,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     var telBox = document.getElementById("modal-telemetry");
     if (art.telemetry && art.telemetry.content) {
       telBox.style.display = "block";
-      if (art.telemetry.type === "svg") {
-        telBox.innerHTML = art.telemetry.content;
+      var svgNode = art.telemetry.type === "svg" ? sanitizeSvg(art.telemetry.content) : null;
+      if (svgNode) {
+        telBox.innerHTML = "";
+        telBox.appendChild(svgNode);
       } else {
         telBox.innerHTML = "<pre>" + esc(art.telemetry.content) + "</pre>";
       }
@@ -813,7 +848,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     }
 
     var srcLink = document.getElementById("modal-source");
-    srcLink.href = art.source_url || "#";
+    if (isHttpUrl(art.source_url)) {
+      srcLink.href = art.source_url;
+      srcLink.style.display = "";
+    } else {
+      srcLink.removeAttribute("href");
+      srcLink.style.display = "none";
+    }
     document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
   }
 
