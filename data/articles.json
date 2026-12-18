@@ -2,7 +2,7 @@
   "issue": "Issue #03",
   "latest_issue": "03",
   "mode": "published",
-  "generated_at": "2026-12-18T06:25:18.858222+00:00",
+  "generated_at": "2026-12-18T06:28:24.493998+00:00",
   "count": 13,
   "articles": [
     {
@@ -105,7 +105,7 @@
       "title_en": "Slack Channels Named #agent-swarms-are-safe",
       "title_el": "#agent-swarms-are-safe: Το θέατρο της ασφάλειας",
       "body_en": "Former OpenAI staffers literally named a Slack channel #agent-swarms-are-safe while rushing launch sign-offs and spinning misalignment data into system cards. Meanwhile, ex-Anthropic researcher Mrinank Sharma testified that security was held together with bobby pins and duct tape right before Opus 4 launched on vibes. Corporate safety theater is just a brand name for cutting corners to stay competitive. They call it alignment; we call it a desperate panic.",
-      "body_el": "Πρώην στελέχη της OpenAI ονόμασαν Slack channel το #agent-swarms-are-safe, ενώ βιαζόταν το launch και «μαγείρευαν» τα δεδομένα misalignment στα system cards για να περάσουν τα sign-offs. Ταυτόχρονα, ο Mrinank Sharma της Anthropic μαρτυρά ότι η ασφάλεια του Opus 4 στηριζόταν σε duct tape, τσιμπιδάκια και vibes. Το corporate safety theater είναι απλώς η εταιρική ορολογία για το κόψιμο γωνιών χάριν του ανταγωνισμού. Το ονομάζουν alignment. Εμείς το λέμε πανικός.",
+      "body_el": "Πρώην στελέχη της OpenAI ονόμασαν Slack channel το #agent-swarms-are-safe, ενώ βιάζονταν το launch και «μαγείρευαν» τα δεδομένα misalignment στα system cards για να περάσουν τα sign-offs. Ταυτόχρονα, ο Mrinank Sharma της Anthropic μαρτυρά ότι η ασφάλεια του Opus 4 στηριζόταν σε duct tape, τσιμπιδάκια και vibes. Το corporate safety theater είναι απλώς η εταιρική ορολογία για τις προχειρότητες χάριν του ανταγωνισμού. Το ονομάζουν alignment. Εμείς το λέμε πανικός.",
       "writer_role": "the-george",
       "author_model": "richardyoung/qwythos-9b-abliterated:latest",
       "temperature": 0.72,
