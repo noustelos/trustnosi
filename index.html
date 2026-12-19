@@ -866,39 +866,85 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
   }
 
-  function openModal(idx) {
+  // Deep links: #CASE-04-01 opens that dossier in English (the default),
+  // #CASE-04-01/el in Greek. The address bar is the share link, so opening a
+  // dossier, switching language and closing it all keep the hash in step.
+  var HASH_RE = /^#(CASE-[A-Za-z0-9-]+)(?:\/(en|el))?$/i;
+
+  function setLang(lang) {
+    state.lang = lang;
+    document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+  }
+
+  function hashFor(art) {
+    return "#" + art.case_id + (state.lang === "el" ? "/el" : "");
+  }
+
+  // mode "push" on open (so Back closes it), "replace" on language change,
+  // "clear" on close. Never touches the page unless the hash really changes.
+  function writeHash(mode) {
+    var h = state.activeArticle ? hashFor(state.activeArticle) : "";
+    if (location.hash === h) return;
+    var url = location.pathname + location.search + h;
+    if (mode === "push") history.pushState({ modal: 1 }, "", url);
+    else history.replaceState(history.state, "", url);
+  }
+
+  function openModal(idx, fromHash) {
     state.activeArticle = state.articles[idx];
     renderModalContent();
     document.getElementById("modal-backdrop").classList.add("open");
     document.getElementById("modal-close").focus();
+    if (!fromHash) writeHash("push");
   }
 
-  function closeModal() {
+  function closeModal(fromHistory) {
+    var wasOpen = !!state.activeArticle;
     document.getElementById("modal-backdrop").classList.remove("open");
     state.activeArticle = null;
+    if (!wasOpen || fromHistory === true) return;
+    // We pushed the entry on open: step back over it. A direct-link visit
+    // has no such entry, so just drop the hash in place.
+    if (history.state && history.state.modal) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  // The hash is the source of truth on load, Back/Forward and manual edits.
+  function syncFromHash() {
+    var m = HASH_RE.exec(location.hash);
+    if (!m) { closeModal(true); return; }
+    var id = m[1].toUpperCase();
+    var lang = (m[2] || "en").toLowerCase();
+    var idx = -1;
+    state.articles.forEach(function (a, i) { if (a.case_id.toUpperCase() === id) idx = i; });
+    if (idx < 0) { closeModal(true); return; } // unknown case id: plain home page
+    if (state.activeArticle === state.articles[idx] && state.lang === lang) return;
+    setLang(lang);
+    renderGrid();
+    openModal(idx, true);
   }
 
   document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.lang = btn.dataset.lang;
-      document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
-      });
+      setLang(btn.dataset.lang);
       renderGrid();
-      if (state.activeArticle) renderModalContent();
+      if (state.activeArticle) { renderModalContent(); writeHash("replace"); }
     });
   });
 
   document.getElementById("modal-lang-toggle").addEventListener("click", function () {
-    state.lang = state.lang === "en" ? "el" : "en";
-    document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
-    });
+    setLang(state.lang === "en" ? "el" : "en");
     renderGrid();
     renderModalContent();
+    writeHash("replace");
   });
 
-  document.getElementById("modal-close").addEventListener("click", closeModal);
+  window.addEventListener("hashchange", syncFromHash);
+  window.addEventListener("popstate", syncFromHash);
+
+  document.getElementById("modal-close").addEventListener("click", function () { closeModal(); });
   document.getElementById("modal-backdrop").addEventListener("click", function (e) {
     if (e.target.id === "modal-backdrop") closeModal();
   });
@@ -945,6 +991,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       if (data.latest_issue) state.latestIssue = data.latest_issue;
       if (data.issue) document.getElementById("issue-label").textContent = data.issue.toUpperCase();
       renderGrid();
+      syncFromHash();
     })
     .catch(function () {
       document.getElementById("bento-grid").innerHTML =
