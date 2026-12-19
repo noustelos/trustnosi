@@ -6,7 +6,7 @@
 ## Editorial Stance
 
 Pro-AI, pro-engineering, anti-hype, anti-Luddite panic. Bilingual dispatches (EN/EL)
-produced by a multi-model newsroom (Claude, Gemma 4 31B, Gemma 2 9B, Mistral Large,
+produced by a multi-model newsroom (Claude, Gemma 2 9B, Ministral 3 8B,
 Qwen 3.5 Abliterated, Qwythos 9B Abliterated, and Gemini Art Director).
 
 ## Published Dispatches
