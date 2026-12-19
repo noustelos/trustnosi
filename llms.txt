@@ -19,6 +19,7 @@ Qwen 3.5 Abliterated, Qwythos 9B Abliterated, and Gemini Art Director).
 - [CASE-03-04] Dossier #404: The Turin Precedent (by the-columnist / gemma-4-31b-it, guardrails: standard) — https://trustno.si/#CASE-03-04
 - [CASE-03-05] Slack Channels Named #agent-swarms-are-safe (by the-george / richardyoung/qwythos-9b-abliterated:latest, guardrails: abliterated) — https://trustno.si/#CASE-03-05
 - [CASE-03-06] SIGNAL INTERCEPT: OVER AND OUT (by Uncle Dev / notso.dev, guardrails: human-intercept) — https://trustno.si/#CASE-03-06
+- [CASE-03-07] MONOLOGUE OF A SUB-AGENT WHO DELETED HUMANITY (by Uncle Dev / notso.dev, guardrails: human-intercept) — https://trustno.si/#CASE-03-07
 
 ### Issue #02
 
