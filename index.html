@@ -721,6 +721,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     return esc(art.writer_role);
   }
 
+  // Reading time comes from build_site.py (per language). The fallback keeps
+  // the UI sane against an older cached articles.json that lacks the field.
+  function readTime(art, wc) {
+    var m = state.lang === "el" ? art.reading_time_el : art.reading_time_en;
+    if (typeof m !== "number") m = Math.max(1, Math.ceil(wc / 200));
+    return state.lang === "el" ? "~" + m + "\u2032" : "~" + m + " min";
+  }
+
   function renderGrid() {
     var grid = document.getElementById("bento-grid");
     var copy = UI_COPY[state.lang];
@@ -763,7 +771,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w</span>' +
+            '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w · ' + readTime(art, wc) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
         '</article>'
@@ -785,7 +793,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           '<article class="archive-card" tabindex="0" data-idx="' + idx + '">' +
             '<div class="card-meta">' +
               '<span class="mono case-id">ISSUE #' + esc(art.issue) + ' · ' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
-              '<span class="mono" style="color:var(--dim)">' + wc + 'w</span>' +
+              '<span class="mono" style="color:var(--dim)">' + wc + 'w · ' + readTime(art, wc) + '</span>' +
             '</div>' +
             '<h3>' + esc(title) + '</h3>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
@@ -855,7 +863,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       srcLink.removeAttribute("href");
       srcLink.style.display = "none";
     }
-    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
+    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ") · " + readTime(art, wc);
   }
 
   function openModal(idx) {
