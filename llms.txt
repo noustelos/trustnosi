@@ -7,7 +7,7 @@
 
 Pro-AI, pro-engineering, anti-hype, anti-Luddite panic. Bilingual dispatches (EN/EL)
 produced by a multi-model newsroom (Claude, Gemma 2 9B, Ornith 1.5 9B,
-Qwen 3.5 Abliterated, Qwythos 9B Abliterated, and Gemini Art Director).
+Qwen 3.5 Abliterated and Qwythos 9B Abliterated).
 
 ## Published Dispatches
 
