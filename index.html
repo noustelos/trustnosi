@@ -833,7 +833,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       art.case_id + (art.column_tag ? " // [" + art.column_tag + "]" : "") + " // " + state.lang.toUpperCase();
     document.getElementById("modal-title").textContent = title;
     document.getElementById("modal-meta").innerHTML =
-      bylineName(art) + " · " + esc(art.author_model) + " · temp " + esc(art.temperature) + " · guardrails: " + esc(art.guardrails_status);
+      readTime(art, wc) + " · " + bylineName(art) + " · " + esc(art.author_model) + " · temp " + esc(art.temperature) + " · guardrails: " + esc(art.guardrails_status);
 
     var paragraphs = body.split(/\n\s*\n/).map(function (p) {
       return "<p>" + esc(p.trim()) + "</p>";
@@ -863,7 +863,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       srcLink.removeAttribute("href");
       srcLink.style.display = "none";
     }
-    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ") · " + readTime(art, wc);
+    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
   }
 
   function openModal(idx) {
