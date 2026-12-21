@@ -468,10 +468,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 .telemetry-box pre{
   margin:0;
+  white-space:pre;
   font-family:var(--mono);
   font-size:12px;
   line-height:1.4;
   color:#39FF14;
+}
+/* Older issues dropped a prose log into the telemetry slot, with single lines of 500+
+   characters: unwrapped, reading one meant dragging the block sideways for ages. Those
+   wrap. ASCII dossiers never do, or the box drawing falls apart; they scroll instead. */
+.telemetry-box pre.telemetry-prose{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.6;
 }
 .telemetry-box svg{
   max-width:100%;
@@ -848,7 +858,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         telBox.innerHTML = "";
         telBox.appendChild(svgNode);
       } else {
-        telBox.innerHTML = "<pre>" + esc(art.telemetry.content) + "</pre>";
+        // A bilingual log carries content_el; the reader sees one language, not both.
+        var telText = (state.lang === "el" && art.telemetry.content_el)
+          ? art.telemetry.content_el
+          : art.telemetry.content;
+        var telLines = telText.split("\n");
+        var telWidest = 0;
+        for (var li = 0; li < telLines.length; li++) {
+          if (telLines[li].length > telWidest) telWidest = telLines[li].length;
+        }
+        var telClass = telWidest > 110 ? ' class="telemetry-prose"' : "";
+        telBox.innerHTML = "<pre" + telClass + ">" + esc(telText) + "</pre>";
       }
     } else {
       telBox.style.display = "none";
