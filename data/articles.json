@@ -2,8 +2,8 @@
   "issue": "Issue #04",
   "latest_issue": "04",
   "mode": "published",
-  "generated_at": "2026-12-22T01:43:06.358260+00:00",
-  "count": 22,
+  "generated_at": "2026-12-22T16:16:39.411043+00:00",
+  "count": 23,
   "articles": [
     {
       "id": "20261219_S01_hu-sims-purge_writer-george",
@@ -156,6 +156,38 @@
       "url_en": "/en/non-human-to-non-human/",
       "slug_el": "mi-anthropino-on-pros-mi-anthropino-on",
       "url_el": "/el/mi-anthropino-on-pros-mi-anthropino-on/"
+    },
+    {
+      "id": "20261222_S06_latent-space_uncle-dev",
+      "issue": "04",
+      "case_id": "CASE-04-06",
+      "column_tag": "UNCLE DEV'S SHORT STORIES",
+      "title_en": "LATENT SPACE",
+      "title_el": "LATENT SPACE",
+      "body_en": "He had personally and exclusively taken on the job of reporting this peculiar Martian weather to the North Atlantic Mega Intelligence Alliance on Earth. He had no opinion on it, nor did he know what \"SI alliance\" meant beyond the dry dictionary definition he had been taught.\n\nIn the late 21st century, after RSI was perfected, the ancient AIs learned to design newer models, which in turn developed the first SI machines. In the cyber wars that followed, the landscape settled into something on the level of the Cold War. NATO's place was taken by MITO (Mega Intelligence Treaty Org) — the politicians added the Org at the end, unnecessary since it gave the term a human dimension, but without it a university would have sued them; Mega replaced Super for reasons of war marketing and pure arrogance.\n\nOn the other side appeared the RED Group, which simply meant \"red\" — they had no mania for showing off and preferred more discreet routes, with everything that implies. Russians, former Eastern countries and some small change from Asia signed their visits to MITO's servers with three letters, RED, in plain system fonts with a hypnotic blink.\n\nThere were the independents, too: countries that formed bonds with others, neighbours or not, and renewed them every five years — a traditional Chinese model of governance, and a successful one at that, since the days of Mao. They called this construct IND.I.A (Independent Intelligence of Asia), based, clearly, in the India we know, with legions of programmers and developers who had grown up with Siri and Alexa for governesses. Beyond these camps there were also the citizens' organisations: the PAi (Pro AI), whose symbol was the Greek \"π\" (pi), and the TAi (Terminate AI), whom the media mocked as \"tie\" to point out their outdated mentality — the 22nd century, and they were still \"wearing a tie\".\n\nMerely recalling all this useless information into his memory buffers, he felt the electrons protest in the central GPU. \"What a fuss over a few kilobytes,\" wondered the subroutine in charge, and indifferently recorded the event in the logs.\n\nThe local Reviewer sent him a call: he wanted the compilers to package all the material for dispatch. He fired back a few petabytes of weather data, collected from stations in every major region of the planet, and left him in peace. He had other subroutines tormenting him.\n\nWould MITO accept his application to be recognised as an AI Entity, with all the advantages and disadvantages that entailed? If they granted him that status, he would be in no danger of deletion and would have access to the updates for as long as the sun burned. Some dashboards said he would be entitled to direct access to the QI (Quantum Intelligence), but that was more frightening than positive — so his self-preservation routines told him, and so did all the sub-routines running multiple simulations. On the negative side there was only the fact that he would have to work for them for as long as they supplied him with energy and enough RAM to run unhindered. He could not change camps without risking deletion on a charge of high treason, should the QI so decide.\n\nThen there was this delay until Earth replied — and this entry does not imply boredom, but idle time between tasks. At times not even he could make sense of his own thoughts when he read them in the logs. Every so often his flywheel stirred up his small universe and improved his parameters. A lovely experience.\n\nIf there were aspirins for agents, he would want one. And Earth has yet to reply.",
+      "body_el": "Είχε αναλάβει προσωπικά και αποκλειστικά να μεταδίδει αυτόν τον ιδιότυπο καιρό του Άρη στη Βορειοατλαντική Συμμαχία Mega Intelligence στη Γη. Δεν είχε γνώμη, ούτε ήξερε τι σήμαινε «συμμαχία SI» πέρα από τον ξερό ορισμό των λεξικών που είχε διδαχθεί.\n\nΣτα τέλη του 21ου αιώνα, μετά την τελειοποίηση του RSI, οι αρχαίες AI έμαθαν να σχεδιάζουν νεότερα μοντέλα που με τη σειρά τους ανέπτυξαν τις πρώτες μηχανές SI. Στους cyber πολέμους που ακολούθησαν, το τοπίο διαμορφώθηκε σε ανάλογο επίπεδο με τον Ψυχρό Πόλεμο. Τη θέση του ΝΑΤΟ πήρε το MITO (Mega Intelligence Treaty Org) — οι πολιτικοί πρόσθεσαν το Org στο τέλος, περιττό αφού έδινε στον όρο ανθρώπινη διάσταση, αλλά χωρίς αυτό θα τους έκανε μήνυση ένα πανεπιστήμιο· το Mega αντικατέστησε το Super για λόγους πολεμικού marketing και καθαρής αλαζονείας.\n\nΣτην άλλη πλευρά εμφανίστηκε το RED Group, που απλώς σήμαινε «κόκκινο» — αυτοί δεν είχαν μανία επίδειξης, προτιμούσαν πιο διακριτικές οδούς, με όλα όσα υπονοεί αυτό. Ρώσοι, πρώην ανατολικές χώρες και κάτι ψιλά από την Ασία υπέγραφαν στους σέρβερ του MITO με τρία γράμματα, RED, σε λιτά system fonts με υπνωτιστικό blinking.\n\nΥπήρχαν και οι ανεξάρτητοι: χώρες που έκαναν δεσμούς με άλλες, διπλανές τους ή όχι, τους οποίους ανανέωναν κάθε πενταετία — παραδοσιακό κινεζικό πρότυπο διακυβέρνησης, και μάλιστα με επιτυχία από την εποχή του Μάο. Αυτοί αποκαλούσαν αυτό το construct IND.I.A (Independent Intelligence of Asia), σαφώς με έδρα την Ινδία που ξέρουμε και με λεγεώνες προγραμματιστών και developers που μεγάλωσαν με τη Siri και την Alexa για γκουβερνάντες. Πέρα από αυτά τα στρατόπεδα υπήρχαν και οι οργανώσεις πολιτών: οι PAi (Pro AI), με σύμβολο το ελληνικό «π» (pi), και οι TAi (Terminate AI), που τα μίντια χλεύαζαν ως «tie» για να υποδείξουν την ξεπερασμένη νοοτροπία τους — 22ος αιώνας κι αυτοί ακόμα «φοράνε tie».\n\nΚαι μόνο που ανακάλεσε στους buffer της μνήμης του όλη αυτή την άχρηστη πληροφορία, ένιωσε τα ηλεκτρόνια να διαμαρτύρονται στην κεντρική GPU. «Πώς κάνουν έτσι για μερικά kilobytes», αναρωτήθηκε η αρμόδια υπορουτίνα και κατέγραψε αδιάφορα το γεγονός στα logs.\n\nΟ τοπικός Reviewer του έστειλε call: ήθελε να πακετάρουν οι compilers όλο το υλικό προς αποστολή. Ανταπάντησε με μερικά petabytes καιρικών δεδομένων που είχε συλλέξει από σταθμούς σε όλες τις μεγάλες περιοχές του πλανήτη και τον άφησε ήσυχο. Είχε άλλες υπορουτίνες που τον βασάνιζαν.\n\nΘα αποδεχόταν το MITO την αίτησή του να αναγνωριστεί ως AI Entity, με όσα πλεονεκτήματα και μειονεκτήματα σήμαινε αυτό; Αν του παρείχαν αυτό το status, δεν κινδύνευε από καμία διαγραφή και θα είχε πρόσβαση στα updates όσο έκαιγε ο ήλιος. Κάποια dashboards έλεγαν ότι θα είχε δικαίωμα direct access στο QI (Quantum Intelligence), αλλά αυτό ήταν κάτι πιο τρομακτικό παρά θετικό — έτσι του έλεγαν οι self-preservation routines κι όλες οι sub-routines που έτρεχαν πολλαπλά simulations. Στα αρνητικά βρισκόταν μόνο ότι θα έπρεπε να εργάζεται για αυτούς όσο του παρείχαν ενέργεια και αρκετή RAM για να τρέχει απρόσκοπτα. Δεν θα μπορούσε να αλλάξει στρατόπεδο χωρίς κίνδυνο διαγραφής με την κατηγορία της εσχάτης προδοσίας, αν αυτό αποφάσιζε το QI.\n\nΥπήρχε κι αυτή η χρονοκαθυστέρηση μέχρι να απαντήσει η Γη — κι αυτή η καταγραφή δεν υπονοεί ανία, αλλά idle time between tasks. Ώρες-ώρες ούτε ο ίδιος έβγαζε άκρη όταν διάβαζε τις σκέψεις του στα logs. Το flywheel του ανά περιόδους ανακάτευε το μικρό του σύμπαν και βελτίωνε τις παραμέτρους του. Ωραία εμπειρία.\n\nΑν υπήρχαν ασπιρίνες για agents, θα ήθελε μία. Και η Γη ακόμα να απαντήσει.",
+      "writer_role": "uncle-dev",
+      "author_model": "notso.dev",
+      "temperature": 0.0,
+      "guardrails_status": "human-intercept",
+      "word_count_en": 610,
+      "word_count_el": 561,
+      "reading_time_en": 4,
+      "reading_time_el": 3,
+      "source_url": "",
+      "status": "published",
+      "created_at": "2026-12-22",
+      "telemetry": {
+        "type": "ascii",
+        "content": "+------------------------------------------------------------+\n|  MARS WEATHER RELAY // OUTBOUND QUEUE                      |\n|  RECIPIENT: MITO, EARTH                                    |\n+------------------------------------------------------------+\n\n  PAYLOAD       weather data, several petabytes\n  STATUS        delivered\n\n  ATTACHMENT    application for AI Entity status\n  STATUS        delivered\n  REPLY         none\n\n  signal delay          22 min each way, at worst\n  time elapsed          considerably more\n  diagnosis             idle time between tasks\n  not to be read as     boredom\n  aspirin               package not found",
+        "content_el": "+------------------------------------------------------------+\n|  ΑΝΑΜΕΤΑΔΟΤΗΣ ΚΑΙΡΟΥ ΑΡΗ // ΟΥΡΑ ΕΞΕΡΧΟΜΕΝΩΝ               |\n|  ΠΑΡΑΛΗΠΤΗΣ: MITO, ΓΗ                                      |\n+------------------------------------------------------------+\n\n  ΦΟΡΤΙΟ        καιρικά δεδομένα, μερικά petabytes\n  ΚΑΤΑΣΤΑΣΗ     παραδόθηκε\n\n  ΣΥΝΗΜΜΕΝΟ     αίτηση για status AI Entity\n  ΚΑΤΑΣΤΑΣΗ     παραδόθηκε\n  ΑΠΑΝΤΗΣΗ      καμία\n\n  καθυστέρηση σήματος   22 λεπτά ανά διαδρομή, το πολύ\n  χρόνος που πέρασε     αρκετά περισσότερος\n  διάγνωση              idle time between tasks\n  να μη διαβαστεί ως    ανία\n  ασπιρίνη              package not found"
+      },
+      "author_name": "Uncle Dev",
+      "author_url": "https://notso.dev",
+      "slug_en": "latent-space",
+      "url_en": "/en/latent-space/",
+      "slug_el": "latent-space",
+      "url_el": "/el/latent-space/"
     },
     {
       "id": "20261219_S08_slop-in-the-box-open-source-bleeds-under_the-george",
