@@ -272,6 +272,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .card:hover .open-link{color:var(--signal)}
 
 /* ---------- archive section ---------- */
+.nav-archive{
+  background:transparent;border:1px solid var(--border);color:var(--dim);
+  font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.nav-archive:hover{color:var(--signal);border-color:var(--signal)}
+.nav-archive[aria-pressed="true"]{color:var(--bg);background:var(--signal);border-color:var(--signal)}
+.archive-sub{
+  color:var(--dim);font-size:11px;letter-spacing:.06em;margin:6px 0 0;
+}
+.issue-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.issue-chip{
+  background:transparent;border:1px solid var(--border);color:var(--dim);
+  font-family:inherit;font-size:11px;letter-spacing:.08em;padding:4px 10px;
+  border-radius:4px;cursor:pointer;
+}
+.issue-chip:hover{color:var(--signal);border-color:var(--signal)}
+.issue-chip[aria-pressed="true"]{color:var(--bg);background:var(--signal);border-color:var(--signal)}
 .archive-section{
   border-top:1px solid var(--border);
   padding:32px 0 44px;
@@ -519,6 +536,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <span class="mono brand-sub">// DECLASSIFIED SUPER INTELLIGENCE</span>
     </a>
     <div class="controls">
+      <button class="mono nav-archive" type="button" id="archive-toggle" aria-pressed="false">ARCHIVE 42</button>
       <span class="mono issue-pill" id="issue-label">ISSUE #01</span>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -529,7 +547,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </header>
 
 <main class="wrap">
-  <section class="hero-head">
+  <section class="hero-head" id="hero-head">
     <div>
       <p class="mono" style="color:var(--dim);margin:0" id="hero-kicker">X-FILES TECH JOURNALISM · BILINGUAL DISPATCHES</p>
       <h1>TRUST NO <span class="si">.SI</span></h1>
@@ -543,11 +561,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <p class="mono" style="color:var(--dim)">LOADING DECLASSIFIED FILES...</p>
   </section>
 
-  <section class="archive-section" id="archive-section" aria-label="Previous Dispatches Archive" style="display:none">
+  <section class="archive-section" id="shorts-section" aria-label="Short Stories" style="display:none">
     <div class="archive-head">
-      <span class="mono" style="color:var(--signal)" id="archive-title">ARCHIVE // PREVIOUS DISPATCHES</span>
+      <span class="mono" style="color:var(--signal)" id="shorts-title">SHORT STORIES</span>
+      <span class="mono" style="color:var(--dim)" id="shorts-count"></span>
+    </div>
+    <div class="archive-grid" id="shorts-grid"></div>
+  </section>
+
+  <section class="archive-section" id="archive-section" aria-label="Archive 42" style="display:none">
+    <div class="archive-head">
+      <span class="mono" style="color:var(--signal)" id="archive-title">ARCHIVE 42</span>
       <span class="mono" style="color:var(--dim)" id="archive-count"></span>
     </div>
+    <p class="mono archive-sub" id="archive-sub">THE ANSWER IS FILED HERE. THE QUESTION WAS NEVER DECLASSIFIED.</p>
+    <div class="issue-chips" id="issue-chips"></div>
     <div class="archive-grid" id="archive-grid"></div>
   </section>
 
@@ -661,7 +689,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <script>
 (function () {
-  var state = { lang: "en", articles: [], latestIssue: "01", activeArticle: null };
+  var state = { lang: "en", articles: [], latestIssue: "01", activeArticle: null,
+               view: "home", archiveIssue: "all" };
+
+  // Fiction lives on the front page for good; reporting ages out into Archive 42.
+  var SHORT_STORY_TAGS = ["UNCLE DEV'S SHORT STORIES", "DEEP SPACE DISPATCHES"];
+  function isShortStory(art) {
+    return SHORT_STORY_TAGS.indexOf(String(art.column_tag || "").toUpperCase()) >= 0;
+  }
 
   var UI_COPY = {
     en: {
@@ -670,7 +705,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       subTitle: "Submit a Tip or Dispatch",
       subDesc: "Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.",
       openDossier: "OPEN DOSSIER →",
-      archiveTitle: "ARCHIVE // PREVIOUS DISPATCHES"
+      archiveTitle: "ARCHIVE 42",
+      archiveSub: "THE ANSWER IS FILED HERE. THE QUESTION WAS NEVER DECLASSIFIED.",
+      shortsTitle: "SHORT STORIES // UNCLE DEV & GEORGE",
+      allIssues: "ALL",
+      files: " FILES"
     },
     el: {
       kicker: "X-FILES TECH JOURNALISM · ΔΙΓΛΩΣΣΕΣ ΑΝΤΑΠΟΚΡΙΣΕΙΣ",
@@ -678,7 +717,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       subTitle: "Υποβολή Θέματος ή Άρθρου",
       subDesc: "Βρήκατε ένα παράλογο anti-AI δημοσίευμα, ένα retro-hardware LLM hack ή μια επιστημονική ανακάλυψη; Στείλτε το στο Desk.",
       openDossier: "ΑΝΟΙΓΜΑ ΦΑΚΕΛΟΥ →",
-      archiveTitle: "ΑΡΧΕΙΟ // ΠΡΟΗΓΟΥΜΕΝΑ ΤΕΥΧΗ"
+      archiveTitle: "ARCHIVE 42",
+      archiveSub: "Η ΑΠΑΝΤΗΣΗ ΕΙΝΑΙ ΕΔΩ. Η ΕΡΩΤΗΣΗ ΔΕΝ ΑΠΟΧΑΡΑΚΤΗΡΙΣΤΗΚΕ ΠΟΤΕ.",
+      shortsTitle: "ΔΙΗΓΗΜΑΤΑ // UNCLE DEV & GEORGE",
+      allIssues: "ΟΛΑ",
+      files: " ΑΡΧΕΙΑ"
     }
   };
 
@@ -753,16 +796,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     }
 
     var currentList = [];
+    var shortsList = [];
     var archiveList = [];
     state.articles.forEach(function (art, idx) {
+      var item = { art: art, idx: idx };
+      var fiction = isShortStory(art);
+      // Fiction is permanent furniture on the front page, whatever issue it ran in.
+      if (fiction) shortsList.push(item);
       if (String(art.issue || "01") === String(state.latestIssue)) {
-        currentList.push({ art: art, idx: idx });
+        if (!fiction) currentList.push(item);
       } else {
-        archiveList.push({ art: art, idx: idx });
+        archiveList.push(item);
       }
     });
 
-    grid.innerHTML = currentList.map(function (item, pos) {
+    function bigCard(item, pos) {
       var art = item.art;
       var idx = item.idx;
       var title = state.lang === "el" ? art.title_el : art.title_en;
@@ -781,40 +829,86 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + ' · temp ' + esc(art.temperature) + ' · ' + wc + 'w · ' + readTime(art, wc) + '</span>' +
+            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + ' \u00b7 temp ' + esc(art.temperature) + ' \u00b7 ' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
         '</article>'
       );
-    }).join("");
+    }
 
+    function smallCard(item) {
+      var art = item.art;
+      var idx = item.idx;
+      var title = state.lang === "el" ? art.title_el : art.title_en;
+      var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
+      return (
+        '<article class="archive-card" tabindex="0" data-idx="' + idx + '">' +
+          '<div class="card-meta">' +
+            '<span class="mono case-id">ISSUE #' + esc(art.issue) + ' \u00b7 ' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
+            '<span class="mono" style="color:var(--dim)">' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
+          '</div>' +
+          '<h3>' + esc(title) + '</h3>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + '</span>' +
+            '<span class="open-link">' + copy.openDossier + '</span>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    var inArchive = state.view === "archive";
+    var shortsSec = document.getElementById("shorts-section");
     var archiveSec = document.getElementById("archive-section");
-    var archiveGrid = document.getElementById("archive-grid");
-    if (archiveList.length) {
+    document.getElementById("hero-head").style.display = inArchive ? "none" : "";
+    grid.style.display = inArchive ? "none" : "";
+    document.getElementById("archive-toggle").setAttribute("aria-pressed", String(inArchive));
+
+    if (!inArchive) {
+      archiveSec.style.display = "none";
+      grid.innerHTML = currentList.length
+        ? currentList.map(bigCard).join("")
+        : '<p class="mono" style="color:var(--dim)">NO DECLASSIFIED ARTICLES FOUND.</p>';
+      if (shortsList.length) {
+        shortsSec.style.display = "block";
+        document.getElementById("shorts-title").textContent = copy.shortsTitle;
+        document.getElementById("shorts-count").textContent = shortsList.length + copy.files;
+        document.getElementById("shorts-grid").innerHTML = shortsList.map(smallCard).join("");
+      } else {
+        shortsSec.style.display = "none";
+      }
+    } else {
+      shortsSec.style.display = "none";
       archiveSec.style.display = "block";
       document.getElementById("archive-title").textContent = copy.archiveTitle;
-      document.getElementById("archive-count").textContent = archiveList.length + " FILES";
-      archiveGrid.innerHTML = archiveList.map(function (item) {
-        var art = item.art;
-        var idx = item.idx;
-        var title = state.lang === "el" ? art.title_el : art.title_en;
-        var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
-        return (
-          '<article class="archive-card" tabindex="0" data-idx="' + idx + '">' +
-            '<div class="card-meta">' +
-              '<span class="mono case-id">ISSUE #' + esc(art.issue) + ' · ' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
-              '<span class="mono" style="color:var(--dim)">' + wc + 'w · ' + readTime(art, wc) + '</span>' +
-            '</div>' +
-            '<h3>' + esc(title) + '</h3>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-              '<span class="mono author-chip">' + bylineName(art) + ' · ' + esc(art.author_model) + '</span>' +
-              '<span class="open-link">' + copy.openDossier + '</span>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
-    } else {
-      archiveSec.style.display = "none";
+      document.getElementById("archive-sub").textContent = copy.archiveSub;
+
+      var issues = [];
+      archiveList.forEach(function (it) {
+        var n = String(it.art.issue || "01");
+        if (issues.indexOf(n) < 0) issues.push(n);
+      });
+      issues.sort().reverse();
+
+      // A filter naming an issue the archive does not hold falls back to everything.
+      var want = state.archiveIssue;
+      if (want !== "all" && issues.indexOf(want) < 0) want = "all";
+      var shown = want === "all" ? archiveList : archiveList.filter(function (it) {
+        return String(it.art.issue || "01") === want;
+      });
+
+      document.getElementById("archive-count").textContent = shown.length + copy.files;
+      document.getElementById("issue-chips").innerHTML =
+        ['<button class="issue-chip" type="button" data-issue="all" aria-pressed="' + (want === "all") + '">' + esc(copy.allIssues) + '</button>']
+          .concat(issues.map(function (n) {
+            return '<button class="issue-chip" type="button" data-issue="' + esc(n) + '" aria-pressed="' + (want === n) + '">ISSUE #' + esc(n) + '</button>';
+          })).join("");
+      document.getElementById("archive-grid").innerHTML = shown.map(smallCard).join("");
+
+      document.querySelectorAll(".issue-chip").forEach(function (b) {
+        b.addEventListener("click", function () {
+          location.hash = b.dataset.issue === "all" ? "#archive" : "#archive/" + b.dataset.issue;
+        });
+      });
     }
 
     document.querySelectorAll(".card, .archive-card").forEach(function (el) {
@@ -890,6 +984,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   // #CASE-04-01/el in Greek. The address bar is the share link, so opening a
   // dossier, switching language and closing it all keep the hash in step.
   var HASH_RE = /^#(CASE-[A-Za-z0-9-]+)(?:\/(en|el))?$/i;
+  var ARCHIVE_RE = /^#archive(?:\/(\d{1,2}|all))?$/i;
 
   function setLang(lang) {
     state.lang = lang;
@@ -933,8 +1028,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
   // The hash is the source of truth on load, Back/Forward and manual edits.
   function syncFromHash() {
+    // Archive 42 is a view, not a dossier: it owns #archive and #archive/<issue>.
+    var am = ARCHIVE_RE.exec(location.hash);
+    if (am) {
+      closeModal(true);
+      var want = (am[1] || "all").toLowerCase();
+      if (state.view !== "archive" || state.archiveIssue !== want) {
+        state.view = "archive";
+        state.archiveIssue = want;
+        renderGrid();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
     var m = HASH_RE.exec(location.hash);
-    if (!m) { closeModal(true); return; }
+    if (!m) {
+      closeModal(true);
+      if (state.view !== "home") { state.view = "home"; renderGrid(); window.scrollTo(0, 0); }
+      return;
+    }
     var id = m[1].toUpperCase();
     var lang = (m[2] || "en").toLowerCase();
     var idx = -1;
@@ -952,6 +1064,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       renderGrid();
       if (state.activeArticle) { renderModalContent(); writeHash("replace"); }
     });
+  });
+
+  document.getElementById("archive-toggle").addEventListener("click", function () {
+    if (state.view === "archive") {
+      history.pushState(null, "", location.pathname + location.search);
+      state.view = "home";
+      renderGrid();
+      window.scrollTo(0, 0);
+    } else {
+      location.hash = "#archive";
+    }
   });
 
   document.getElementById("modal-lang-toggle").addEventListener("click", function () {
