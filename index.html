@@ -177,6 +177,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   gap:16px;
   padding:28px 0 48px;
 }
+a.card,a.archive-card{text-decoration:none;color:inherit}
 .card{
   background:var(--surface);
   border:1px solid var(--border);
@@ -766,12 +767,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
   // Byline name: a link when the article carries author_name + an http(s)
   // author_url, otherwise the plain writer_role (existing behaviour).
-  function bylineName(art) {
+  // `plain` drops the author link: a card is itself an anchor now, and an
+  // anchor inside an anchor is invalid markup that browsers take apart.
+  // The clickable byline still appears in the modal and on the article page.
+  function bylineName(art, plain) {
     var url = String(art.author_url || "");
     if (art.author_name && isHttpUrl(url)) {
+      if (plain) return esc(art.author_name);
       return '<a class="byline-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(art.author_name) + '</a>';
     }
     return esc(art.writer_role);
+  }
+
+  // Every dossier now has a real page. The cards point at it so a crawler can
+  // follow them and a reader can open one in a new tab; a plain click is
+  // caught below and shows the modal instead, as it always did.
+  function articleHref(art) {
+    var u = state.lang === "el" ? art.url_el : art.url_en;
+    return u || ("#" + art.case_id + (state.lang === "el" ? "/el" : ""));
   }
 
   // Reading time comes from build_site.py (per language). The fallback keeps
@@ -819,7 +832,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       var excerpt = body.slice(0, pos === 0 ? 220 : 150) + "...";
       var isAbliterated = String(art.guardrails_status).toLowerCase() === "abliterated";
       return (
-        '<article class="card' + (pos === 0 ? " lead" : "") + '" tabindex="0" data-idx="' + idx + '">' +
+        '<a class="card' + (pos === 0 ? " lead" : "") + '" href="' + esc(articleHref(art)) + '" data-idx="' + idx + '">' +
           '<div>' +
             '<div class="card-meta">' +
               '<span class="mono case-id">' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
@@ -829,10 +842,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + ' \u00b7 temp ' + esc(art.temperature) + ' \u00b7 ' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
+            '<span class="mono author-chip">' + bylineName(art, true) + ' \u00b7 ' + esc(art.author_model) + ' \u00b7 temp ' + esc(art.temperature) + ' \u00b7 ' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
-        '</article>'
+        '</a>'
       );
     }
 
@@ -842,17 +855,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       var title = state.lang === "el" ? art.title_el : art.title_en;
       var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
       return (
-        '<article class="archive-card" tabindex="0" data-idx="' + idx + '">' +
+        '<a class="archive-card" href="' + esc(articleHref(art)) + '" data-idx="' + idx + '">' +
           '<div class="card-meta">' +
             '<span class="mono case-id">ISSUE #' + esc(art.issue) + ' \u00b7 ' + esc(art.case_id) + (art.column_tag ? ' // [' + esc(art.column_tag) + ']' : '') + '</span>' +
             '<span class="mono" style="color:var(--dim)">' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
           '</div>' +
           '<h3>' + esc(title) + '</h3>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + '</span>' +
+            '<span class="mono author-chip">' + bylineName(art, true) + ' \u00b7 ' + esc(art.author_model) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
-        '</article>'
+        '</a>'
       );
     }
 
@@ -911,13 +924,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       });
     }
 
+    // The cards are real links to the article pages. A plain click is caught
+    // here and opens the modal, which is faster and keeps the reader on the
+    // page; anything the browser should own — a new tab, a new window, a
+    // middle click, a link nested inside the card — is left alone.
     document.querySelectorAll(".card, .archive-card").forEach(function (el) {
       el.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        var inner = e.target.closest("a");
+        if (inner && inner !== el) return;
+        e.preventDefault();
         openModal(Number(el.dataset.idx));
       });
       el.addEventListener("keydown", function (e) {
-        if (e.target.closest("a")) return;
+        var inner = e.target.closest("a");
+        if (inner && inner !== el) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openModal(Number(el.dataset.idx));

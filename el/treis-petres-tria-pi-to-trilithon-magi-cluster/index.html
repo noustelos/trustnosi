@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Τρεις πέτρες, τρία Pi: το Trilithon Magi Cluster — trustno.si</title>
+<meta name="description" content="Τρίλιθο είναι δύο στύλοι και ένα υπέρθυρο. Το Trilithon Magi του Weii Wang είναι τρία Raspberry Pi Compute Module 5 σε μία δική του πλακέτα, με τρεις…">
+<link rel="canonical" href="https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="en" href="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="el" href="https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="x-default" href="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="trustno.si">
+<meta property="og:title" content="Τρεις πέτρες, τρία Pi: το Trilithon Magi Cluster">
+<meta property="og:description" content="Τρίλιθο είναι δύο στύλοι και ένα υπέρθυρο. Το Trilithon Magi του Weii Wang είναι τρία Raspberry Pi Compute Module 5 σε μία δική του πλακέτα, με τρεις…">
+<meta property="og:url" content="https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Τρεις πέτρες, τρία Pi: το Trilithon Magi Cluster",
+  "description": "Τρίλιθο είναι δύο στύλοι και ένα υπέρθυρο. Το Trilithon Magi του Weii Wang είναι τρία Raspberry Pi Compute Module 5 σε μία δική του πλακέτα, με τρεις…",
+  "inLanguage": "el",
+  "url": "https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/",
+  "mainEntityOfPage": "https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/",
+  "author": {
+    "@type": "Organization",
+    "name": "trustno.si newsroom"
+  },
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "ministral-3:8b"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "trustno.si",
+    "url": "https://trustno.si/"
+  },
+  "articleSection": "SILICON LAZARUS",
+  "wordCount": 172,
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19T14:47:42.591108+00:00",
+  "dateModified": "2026-12-19T14:47:42.591108+00:00",
+  "isBasedOn": "https://hackaday.com/2026/12/18/trilithon-magi-cluster-is-the-adoration-of-the-raspberry/"
+}
+</script>
+<link rel="stylesheet" href="/assets/article.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">TRUSTNO<span class="si">.SI</span></span></a>
+    <nav class="controls mono">
+      <a href="/">ΟΛΑ ΤΑ ΚΕΙΜΕΝΑ</a>
+      <a href="/#archive">ARCHIVE 42</a>
+      <a class="lang" href="/en/three-stones-three-pis-the-trilithon-magi-cluster/" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <p class="mono kicker">
+    ΤΕΥΧΟΣ #04 · CASE-04-10 // [SILICON LAZARUS]
+  </p>
+  <h1>Τρεις πέτρες, τρία Pi: το Trilithon Magi Cluster</h1>
+  <p class="mono byline">
+    THE TINKERER · ministral-3:8b · TEMP 0.65
+    · 172 ΛΕΞΕΙΣ · ~1 ΛΕΠΤΑ
+    · GUARDRAILS: standard
+  </p>
+
+  <div class="body">
+<p>Τρίλιθο είναι δύο στύλοι και ένα υπέρθυρο. Το Trilithon Magi του Weii Wang είναι τρία Raspberry Pi Compute Module 5 σε μία δική του πλακέτα, με τρεις δίσκους NVMe, και δικαιώνει το όνομά του. Δύο είσοδοι τροφοδοσίας USB-C, ενωμένες με ιδανική δίοδο σε OR bridge, του δίνουν πλεονασμό. Ένας μικροελεγκτής STM32 παίζει ρόλο ελεγκτή διαχείρισης της πλακέτας μέσω σειριακής ή SSH, και ένα τσιπ ATECC608 με επιταχυντή AES αναλαμβάνει την κρυπτογράφηση.</p>
+<p>Το κόλπο είναι η επέκταση. Δύο πλακέτες συνδέονται με ένα μόνο καλώδιο USB-C, χρησιμοποιώντας USB-PD και τα high-speed ζεύγη για Ethernet alt-mode, που αναφέρεται ότι δίνει 2,5 Gbps. Ο συντάκτης του Hackaday θα ήθελε το IEEE να το τυποποιήσει.</p>
+<p>Όλο αυτό μπαίνει σε θήκη φρεζαρισμένη με CNC που λειτουργεί και ως ψύκτρα. Τα αρχεία της θήκης, η πλακέτα, το firmware και τα υπόλοιπα είναι στο GitHub του Wang (weiiwang01/magi). Το Hackaday υπολογίζει ότι τρία CM5 έχουν περισσότερη υπολογιστική ισχύ από τα παλαιότερα clusters με Pi, μαζί με εκείνο που είχε σχήμα Cray-1. Ανοιχτό hardware και πραγματικός θερμικός σχεδιασμός. Φέρε ένα κατσαβίδι.</p>
+  </div>
+
+  <section class="telemetry"><p class="mono tel-label">// ΑΠΟΧΑΡΑΚΤΗΡΙΣΜΕΝΗ ΤΗΛΕΜΕΤΡΙΑ</p><pre>[CLASSIFIED] TRUSTNO.SI // DECLASSIFIED TELEMETRY
+PROJECT: TRILITHON MAGI // BUILDER: WEII WANG
+------------------------------------------------------------------
+[NODES]  CM5-A [||||||||||] CM5-B [||||||||||] CM5-C [||||||||||]
+[STORE]  3x NVMe + SD        [POWER] 2x USB-C, IDEAL-DIODE OR BRIDGE
+[BMC]    STM32 (144 KB RAM, 64 MHz) + ATECC608 (AES)
+[LINK]   USB-C, ETHERNET ALT-MODE, REPORTEDLY 2.5 GBPS
+[CASE]   CNC-MACHINED, DOUBLES AS HEAT SINK
+------------------------------------------------------------------
+[REDACTED BY ORDER OF THE TRUST]</pre></section>
+
+  <nav class="pagers">
+    <a class="pager prev" href="/el/slop-sto-kouti-to-open-source-aimorragei-apo-ton-ftino/"><span class="mono">← ΠΡΟΗΓΟΥΜΕΝΟ</span><span>Slop στο κουτί: το open source αιμορραγεί από τον φτηνό κώδικα της AI</span></a>
+    <a class="pager next" href="/el/fakelos-50774038-qe-to-qwen3-8-grafei-ti-diki-tou-c17/"><span class="mono">ΕΠΟΜΕΝΟ →</span><span>Φάκελος 50774038: &#x27;Qe&#x27;—Το Qwen3.8 γράφει τη δική του C17 μηχανή, 2x ταχύτητα από το llama.cpp</span></a>
+  </nav>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Το 0-day των Windows που κανείς δεν παρήγγειλε — trustno.si</title>
+<meta name="description" content="Πέρυσι η Microsoft θωράκισε το Common Log File System των Windows με ένα σύστημα πιστοποίησης των log αρχείων. Ένας ερευνητής που κυκλοφορεί ως Nightmare…">
+<link rel="canonical" href="https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/">
+<link rel="alternate" hreflang="en" href="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<link rel="alternate" hreflang="el" href="https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/">
+<link rel="alternate" hreflang="x-default" href="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="trustno.si">
+<meta property="og:title" content="Το 0-day των Windows που κανείς δεν παρήγγειλε">
+<meta property="og:description" content="Πέρυσι η Microsoft θωράκισε το Common Log File System των Windows με ένα σύστημα πιστοποίησης των log αρχείων. Ένας ερευνητής που κυκλοφορεί ως Nightmare…">
+<meta property="og:url" content="https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Το 0-day των Windows που κανείς δεν παρήγγειλε",
+  "description": "Πέρυσι η Microsoft θωράκισε το Common Log File System των Windows με ένα σύστημα πιστοποίησης των log αρχείων. Ένας ερευνητής που κυκλοφορεί ως Nightmare…",
+  "inLanguage": "el",
+  "url": "https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/",
+  "mainEntityOfPage": "https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/",
+  "author": {
+    "@type": "Organization",
+    "name": "trustno.si newsroom"
+  },
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "huihui_ai/qwen3.5-abliterated:9b"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "trustno.si",
+    "url": "https://trustno.si/"
+  },
+  "articleSection": "REDACTED FILE",
+  "wordCount": 261,
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19T14:47:05.543568+00:00",
+  "dateModified": "2026-12-19T14:47:05.543568+00:00",
+  "isBasedOn": "https://arstechnica.com/security/2026/11/windows-0-day-dropped-by-disgruntled-researcher-hands-hackers-system-rights/"
+}
+</script>
+<link rel="stylesheet" href="/assets/article.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">TRUSTNO<span class="si">.SI</span></span></a>
+    <nav class="controls mono">
+      <a href="/">ΟΛΑ ΤΑ ΚΕΙΜΕΝΑ</a>
+      <a href="/#archive">ARCHIVE 42</a>
+      <a class="lang" href="/en/the-windows-0-day-nobody-asked-for/" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <p class="mono kicker">
+    ΤΕΥΧΟΣ #04 · CASE-04-02 // [REDACTED FILE]
+  </p>
+  <h1>Το 0-day των Windows που κανείς δεν παρήγγειλε</h1>
+  <p class="mono byline">
+    THE REDACTED · huihui_ai/qwen3.5-abliterated:9b · TEMP 0.7
+    · 261 ΛΕΞΕΙΣ · ~2 ΛΕΠΤΑ
+    · GUARDRAILS: abliterated
+  </p>
+
+  <div class="body">
+<p>Πέρυσι η Microsoft θωράκισε το Common Log File System των Windows με ένα σύστημα πιστοποίησης των log αρχείων. Ένας ερευνητής που κυκλοφορεί ως Nightmare Eclipse, ο Abdelhamid Naceri, μόλις μετέτρεψε αυτή τη θωράκιση σε σκάλα. Το exploit του, το SignDrop, παίρνει έναν απλό τοπικό χρήστη και του επιστρέφει SYSTEM, τον πιο προνομιούχο λογαριασμό των Windows. Δημοσίευσε το proof of concept στο GitHub στις 10 Νοεμβρίου, χωρίς προηγούμενη ιδιωτική γνωστοποίηση, κάτι που κάνει σταθερά από τον Απρίλιο. Δεν υπάρχει CVE και δεν υπάρχει patch.</p>
+<p>Το κόλπο είναι σχεδόν κομψό. Αν αναγκάσεις το Defender να ανοίξει με δικαιώματα SYSTEM ένα στημένο log αρχείο, το σύστημα πιστοποίησης δημιουργεί ένα αρχείο όπου του πεις, και αυτό παραμένει προσβάσιμο σε σένα. Αντικαθιστάς το περιεχόμενο με ένα κακόβουλο DLL και παίρνεις shell SYSTEM. Η δικλίδα ασφαλείας έκανε ακριβώς ό,τι σχεδιάστηκε να κάνει, για λάθος άνθρωπο.</p>
+<p>Ας κρατήσουμε τον πανικό ανάλογο. Πρόκειται για τοπική κλιμάκωση δικαιωμάτων, οπότε ο επιτιθέμενος χρειάζεται ήδη να τρέχει κώδικα στο μηχάνημα. Η εταιρεία ασφάλειας Cyderes μεταγλώττισε το proof of concept και δεν βρήκε ένδειξη ότι χρησιμοποιείται σε πραγματικές επιθέσεις. Η Microsoft λέει ότι το διερευνά και ότι το Defender μπορεί να εντοπίσει και να μπλοκάρει απόπειρες. Ο ισχυρισμός του Naceri ότι περίπου το 80% των εγκαταστάσεων Windows είναι εκτεθειμένο είναι δική του εκτίμηση.</p>
+<p>Άρα το τέλος του κόσμου ακυρώνεται. Το δίδαγμα όμως μένει. Μαλώνουμε αν τα chatbots θα μας αφανίσουν, ενώ το λειτουργικό από κάτω ξεκλειδώνεται με τη δική του ζώνη ασφαλείας. Το βαρετό επίπεδο είναι ακόμα αυτό που σπάει. Μέχρι να βγει patch, ένας απλός λογαριασμός χρήστη είναι μόνο μια ευγενική πρόταση.</p>
+  </div>
+
+  <section class="telemetry"><p class="mono tel-label">// ΑΠΟΧΑΡΑΚΤΗΡΙΣΜΕΝΗ ΤΗΛΕΜΕΤΡΙΑ</p><pre>+-----------------------------------------------------------------+
+| TRUSTNO.SI // DECLASSIFIED TELEMETRY: CASE #SIGNDROP            |
++-----------------------------------------------------------------+
+| TARGET: WINDOWS CLFS DRIVER (clfs.sys)                          |
+| CLASS:  LOCAL PRIVILEGE ESCALATION                              |
+| SOURCE: NIGHTMARE ECLIPSE (A. NACERI)                           |
+| DISCLOSURE: NONE // PUBLIC POC ON GITHUB, 2026-11-10            |
++-----------------------------------------------------------------+
+| [---] START: STANDARD LOCAL USER                                |
+| [&gt;&gt;&gt;] CHAIN: CRAFTED CLFS LOG -&gt; DEFENDER OPENS IT AS SYSTEM    |
+|       -&gt; AUTH FILE CREATED WHERE THE ATTACKER CHOOSES           |
+| [!!!] END: SYSTEM SHELL                                         |
++-----------------------------------------------------------------+
+| STATUS: NO CVE // NO PATCH // NO CONFIRMED IN-THE-WILD USE      |
++-----------------------------------------------------------------+</pre></section>
+
+  <nav class="pagers">
+    <a class="pager prev" href="/el/hu-sims-katharismos-mnimis-ston-tomea-4-gamma/"><span class="mono">← ΠΡΟΗΓΟΥΜΕΝΟ</span><span>HU-SIMS: ΚΑΘΑΡΙΣΜΟΣ ΜΝΗΜΗΣ ΣΤΟΝ ΤΟΜΕΑ 4-GAMMA</span></a>
+    <a class="pager next" href="/el/to-adynato-ergo-tis-epomenis-meras/"><span class="mono">ΕΠΟΜΕΝΟ →</span><span>Το Αδύνατο Έργο της Επόμενης Μέρας</span></a>
+  </nav>
+</main>
+
+</body>
+</html>

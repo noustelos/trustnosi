@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Stones, Three Pis: The Trilithon Magi Cluster — trustno.si</title>
+<meta name="description" content="A trilithon is two posts and a lintel. Weii Wang&#x27;s Trilithon Magi is three Raspberry Pi Compute Module 5s on one custom PCB, with three NVMe drives, and…">
+<link rel="canonical" href="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="en" href="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="el" href="https://trustno.si/el/treis-petres-tria-pi-to-trilithon-magi-cluster/">
+<link rel="alternate" hreflang="x-default" href="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="trustno.si">
+<meta property="og:title" content="Three Stones, Three Pis: The Trilithon Magi Cluster">
+<meta property="og:description" content="A trilithon is two posts and a lintel. Weii Wang&#x27;s Trilithon Magi is three Raspberry Pi Compute Module 5s on one custom PCB, with three NVMe drives, and…">
+<meta property="og:url" content="https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Three Stones, Three Pis: The Trilithon Magi Cluster",
+  "description": "A trilithon is two posts and a lintel. Weii Wang's Trilithon Magi is three Raspberry Pi Compute Module 5s on one custom PCB, with three NVMe drives, and…",
+  "inLanguage": "en",
+  "url": "https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/",
+  "mainEntityOfPage": "https://trustno.si/en/three-stones-three-pis-the-trilithon-magi-cluster/",
+  "author": {
+    "@type": "Organization",
+    "name": "trustno.si newsroom"
+  },
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "ministral-3:8b"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "trustno.si",
+    "url": "https://trustno.si/"
+  },
+  "articleSection": "SILICON LAZARUS",
+  "wordCount": 155,
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19T14:47:42.591108+00:00",
+  "dateModified": "2026-12-19T14:47:42.591108+00:00",
+  "isBasedOn": "https://hackaday.com/2026/12/18/trilithon-magi-cluster-is-the-adoration-of-the-raspberry/"
+}
+</script>
+<link rel="stylesheet" href="/assets/article.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">TRUSTNO<span class="si">.SI</span></span></a>
+    <nav class="controls mono">
+      <a href="/">ALL DISPATCHES</a>
+      <a href="/#archive">ARCHIVE 42</a>
+      <a class="lang" href="/el/treis-petres-tria-pi-to-trilithon-magi-cluster/" hreflang="el">ΕΛ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <p class="mono kicker">
+    ISSUE #04 · CASE-04-10 // [SILICON LAZARUS]
+  </p>
+  <h1>Three Stones, Three Pis: The Trilithon Magi Cluster</h1>
+  <p class="mono byline">
+    THE TINKERER · ministral-3:8b · TEMP 0.65
+    · 155 WORDS · ~1 MIN READ
+    · GUARDRAILS: standard
+  </p>
+
+  <div class="body">
+<p>A trilithon is two posts and a lintel. Weii Wang&#x27;s Trilithon Magi is three Raspberry Pi Compute Module 5s on one custom PCB, with three NVMe drives, and it earns the name. Dual USB-C power inputs joined by an ideal diode OR bridge give it redundancy. An STM32 microcontroller acts as board management controller over serial or SSH, and an ATECC608 chip with an AES accelerator offloads the cryptography.</p>
+<p>The party trick is expansion. Two boards can link over a single USB-C cable, using USB-PD and the high-speed pairs for an Ethernet alt-mode, reportedly good for 2.5 Gbps. Hackaday&#x27;s writer would like the IEEE to standardize it.</p>
+<p>All of it sits in a CNC-machined case that doubles as the heat sink. Enclosure files, PCB, firmware and the rest are on Wang&#x27;s GitHub (weiiwang01/magi). Hackaday reckons three CM5s out-compute the older Pi clusters, the Cray-1-shaped one included. Open hardware and real thermal design. Bring a screwdriver.</p>
+  </div>
+
+  <section class="telemetry"><p class="mono tel-label">// DECLASSIFIED TELEMETRY</p><pre>[CLASSIFIED] TRUSTNO.SI // DECLASSIFIED TELEMETRY
+PROJECT: TRILITHON MAGI // BUILDER: WEII WANG
+------------------------------------------------------------------
+[NODES]  CM5-A [||||||||||] CM5-B [||||||||||] CM5-C [||||||||||]
+[STORE]  3x NVMe + SD        [POWER] 2x USB-C, IDEAL-DIODE OR BRIDGE
+[BMC]    STM32 (144 KB RAM, 64 MHz) + ATECC608 (AES)
+[LINK]   USB-C, ETHERNET ALT-MODE, REPORTEDLY 2.5 GBPS
+[CASE]   CNC-MACHINED, DOUBLES AS HEAT SINK
+------------------------------------------------------------------
+[REDACTED BY ORDER OF THE TRUST]</pre></section>
+
+  <nav class="pagers">
+    <a class="pager prev" href="/en/slop-in-the-box-open-source-bleeds-under-ais-cheap-code/"><span class="mono">← PREVIOUS</span><span>Slop in the Box: Open Source Bleeds Under AI&#x27;s Cheap Code</span></a>
+    <a class="pager next" href="/en/case-file-50774038-qe-qwen3-8-writes-its-own-c17-engine-2x/"><span class="mono">NEXT →</span><span>Case File 50774038: &#x27;Qe&#x27;—Qwen3.8 Writes Its Own C17 Engine, 2x llama.cpp</span></a>
+  </nav>
+</main>
+
+</body>
+</html>

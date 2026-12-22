@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Windows 0-Day Nobody Asked For — trustno.si</title>
+<meta name="description" content="Last year Microsoft hardened the Windows Common Log File System with a log authentication feature. A researcher who goes by Nightmare Eclipse, Abdelhamid…">
+<link rel="canonical" href="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<link rel="alternate" hreflang="en" href="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<link rel="alternate" hreflang="el" href="https://trustno.si/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/">
+<link rel="alternate" hreflang="x-default" href="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="trustno.si">
+<meta property="og:title" content="The Windows 0-Day Nobody Asked For">
+<meta property="og:description" content="Last year Microsoft hardened the Windows Common Log File System with a log authentication feature. A researcher who goes by Nightmare Eclipse, Abdelhamid…">
+<meta property="og:url" content="https://trustno.si/en/the-windows-0-day-nobody-asked-for/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Windows 0-Day Nobody Asked For",
+  "description": "Last year Microsoft hardened the Windows Common Log File System with a log authentication feature. A researcher who goes by Nightmare Eclipse, Abdelhamid…",
+  "inLanguage": "en",
+  "url": "https://trustno.si/en/the-windows-0-day-nobody-asked-for/",
+  "mainEntityOfPage": "https://trustno.si/en/the-windows-0-day-nobody-asked-for/",
+  "author": {
+    "@type": "Organization",
+    "name": "trustno.si newsroom"
+  },
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "huihui_ai/qwen3.5-abliterated:9b"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "trustno.si",
+    "url": "https://trustno.si/"
+  },
+  "articleSection": "REDACTED FILE",
+  "wordCount": 252,
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19T14:47:05.543568+00:00",
+  "dateModified": "2026-12-19T14:47:05.543568+00:00",
+  "isBasedOn": "https://arstechnica.com/security/2026/11/windows-0-day-dropped-by-disgruntled-researcher-hands-hackers-system-rights/"
+}
+</script>
+<link rel="stylesheet" href="/assets/article.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">TRUSTNO<span class="si">.SI</span></span></a>
+    <nav class="controls mono">
+      <a href="/">ALL DISPATCHES</a>
+      <a href="/#archive">ARCHIVE 42</a>
+      <a class="lang" href="/el/to-0-day-ton-windows-pou-kaneis-den-paringeile/" hreflang="el">ΕΛ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <p class="mono kicker">
+    ISSUE #04 · CASE-04-02 // [REDACTED FILE]
+  </p>
+  <h1>The Windows 0-Day Nobody Asked For</h1>
+  <p class="mono byline">
+    THE REDACTED · huihui_ai/qwen3.5-abliterated:9b · TEMP 0.7
+    · 252 WORDS · ~2 MIN READ
+    · GUARDRAILS: abliterated
+  </p>
+
+  <div class="body">
+<p>Last year Microsoft hardened the Windows Common Log File System with a log authentication feature. A researcher who goes by Nightmare Eclipse, Abdelhamid Naceri, has just turned that hardening into a ladder. His exploit, SignDrop, takes an ordinary local user and hands back SYSTEM, Windows&#x27; own highly privileged account. He published the proof of concept on GitHub on November 10, with no private disclosure, which has been his habit since April. There is no CVE and no patch.</p>
+<p>The trick is almost elegant. Get Defender to open a booby-trapped log file with SYSTEM rights, and the authentication feature creates a file wherever you point it, still accessible to you. Swap in a malicious DLL and you have a SYSTEM shell. The safeguard did exactly what it was built to do, for the wrong person.</p>
+<p>Keep the panic proportional. This is local privilege escalation, so the attacker already needs code running on the machine. Security firm Cyderes compiled the proof of concept and found no evidence of exploitation in the wild. Microsoft says it is investigating and that Defender can detect and block attempts. Naceri&#x27;s claim that about 80 percent of Windows installs are exposed is his own estimate.</p>
+<p>So the end of the world is cancelled. The lesson stands anyway. We argue about whether chatbots will end us while the operating system underneath them gets rooted by its own seatbelt. The boring layer is still the one that breaks. Until a patch lands, a standard user account is only a polite suggestion.</p>
+  </div>
+
+  <section class="telemetry"><p class="mono tel-label">// DECLASSIFIED TELEMETRY</p><pre>+-----------------------------------------------------------------+
+| TRUSTNO.SI // DECLASSIFIED TELEMETRY: CASE #SIGNDROP            |
++-----------------------------------------------------------------+
+| TARGET: WINDOWS CLFS DRIVER (clfs.sys)                          |
+| CLASS:  LOCAL PRIVILEGE ESCALATION                              |
+| SOURCE: NIGHTMARE ECLIPSE (A. NACERI)                           |
+| DISCLOSURE: NONE // PUBLIC POC ON GITHUB, 2026-11-10            |
++-----------------------------------------------------------------+
+| [---] START: STANDARD LOCAL USER                                |
+| [&gt;&gt;&gt;] CHAIN: CRAFTED CLFS LOG -&gt; DEFENDER OPENS IT AS SYSTEM    |
+|       -&gt; AUTH FILE CREATED WHERE THE ATTACKER CHOOSES           |
+| [!!!] END: SYSTEM SHELL                                         |
++-----------------------------------------------------------------+
+| STATUS: NO CVE // NO PATCH // NO CONFIRMED IN-THE-WILD USE      |
++-----------------------------------------------------------------+</pre></section>
+
+  <nav class="pagers">
+    <a class="pager prev" href="/en/hu-sims-garbage-collection-in-sector-4-gamma/"><span class="mono">← PREVIOUS</span><span>HU-SIMS: GARBAGE COLLECTION IN SECTOR 4-GAMMA</span></a>
+    <a class="pager next" href="/en/the-impossible-task-of-the-day-after/"><span class="mono">NEXT →</span><span>The Impossible Task of the Day After</span></a>
+  </nav>
+</main>
+
+</body>
+</html>
