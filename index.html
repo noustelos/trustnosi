@@ -25,6 +25,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2300E5FF'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+<link rel="stylesheet" href="/assets/fonts.css">
+
 <style>
 @font-face{
   font-family:"Archivo Black";
@@ -38,17 +40,19 @@
 }
 
 :root{
-  --bg:#0B0B0C;
-  --surface:#121215;
-  --surface-hi:#18181D;
-  --border:#26262C;
-  --ink:#EDEDE6;
-  --dim:#8A8A85;
-  --signal:#00E5FF;
-  --signal-hi:#33EBFF;
-  --on-signal:#04191C;
-  --warn:#FFB000;
+  --bg:#141518;
+  --surface:#1B1C20;
+  --surface-hi:#212227;
+  --border:#2E3036;
+  --ink:#D6D4CC;
+  --dim:#9A9A93;
+  --brand:#00E5FF;     /* the logo, and nothing else */
+  --signal:#6FC3D0;    /* things you can press */
+  --signal-hi:#8AD3DE;
+  --on-signal:#0E1A1D;
+  --warn:#CFA45A;
   --display:"Archivo Black","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --title:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 }
@@ -111,7 +115,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   font-size:20px;
   letter-spacing:-0.04em;
 }
-.brand-mark .si{color:var(--signal)}
+.brand-mark .si{color:var(--brand)}
 .brand-sub{color:var(--dim)}
 
 .controls{
@@ -162,11 +166,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   letter-spacing:-0.04em;
   margin:10px 0 0;
 }
-.hero-head h1 .si{color:var(--signal)}
+.hero-head h1 .si{color:var(--brand)}
 .hero-stance{
   max-width:44ch;
   color:var(--dim);
-  font-size:14px;
+  font-size:15px;
   margin:0;
 }
 
@@ -205,7 +209,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   gap:8px;
   flex-wrap:wrap;
 }
-.case-id{color:var(--signal)}
+.case-id{color:var(--dim)}
 .guard-badge{
   font-family:var(--mono);
   font-size:10px;
@@ -220,11 +224,11 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   color:var(--warn);
 }
 .card h2{
-  font-family:var(--display);
-  font-weight:400;
+  font-family:var(--title);
+  font-weight:750;
   font-size:clamp(20px,2.4vw,28px);
-  line-height:1.08;
-  letter-spacing:-0.03em;
+  line-height:1.16;
+  letter-spacing:-0.015em;
   margin:12px 0 10px;
 }
 .card.lead h2{
@@ -232,12 +236,13 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 }
 .card-excerpt{
   color:var(--dim);
-  font-size:14px;
+  font-size:15px;
+  line-height:1.6;
   margin:0;
 }
 .redact{
-  background:var(--ink);
-  color:var(--ink);
+  background:#34363D;
+  color:#34363D;
   padding:0 4px;
   transition:background-color 0.2s ease, color 0.2s ease;
 }
@@ -258,13 +263,6 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   color:var(--dim);
   font-size:11px;
 }
-.byline-link{
-  color:var(--ink);
-  text-decoration:underline;
-  text-underline-offset:3px;
-  text-decoration-thickness:1px;
-}
-.byline-link:hover{text-decoration-thickness:2px}
 .open-link{
   color:var(--ink);
   font-family:var(--mono);
@@ -324,10 +322,10 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   background:var(--surface-hi);
 }
 .archive-card h3{
-  font-family:var(--display);
-  font-weight:400;
-  font-size:17px;
-  line-height:1.15;
+  font-family:var(--title);
+  font-weight:750;
+  font-size:18px;
+  line-height:1.25;
   margin:4px 0 0;
 }
 @media (max-width:860px){
@@ -348,8 +346,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   padding:24px;
 }
 .submit-box h3,.agent-box h3{
-  font-family:var(--display);
-  font-weight:400;
+  font-family:var(--title);
+  font-weight:750;
   font-size:20px;
   margin:8px 0 10px;
   letter-spacing:-0.02em;
@@ -382,7 +380,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 }
 .btn-primary{background:var(--signal);color:var(--on-signal);font-weight:700}
 .btn-primary:hover{background:var(--signal-hi)}
-.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost{border-color:var(--border);color:var(--ink);background:transparent}
 .btn-ghost:hover{background:var(--ink);color:var(--bg)}
 
 .curl-block{
@@ -392,7 +390,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   font-family:var(--mono);
   font-size:11px;
   line-height:1.5;
-  color:var(--signal);
+  color:var(--dim);
   overflow-x:auto;
   margin:14px 0 0;
 }
@@ -436,89 +434,6 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 }
 .footer a{color:var(--dim);text-decoration:none}
 .footer a:hover{color:var(--ink)}
-
-/* ---------- dossier modal ---------- */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(11,11,12,0.92);
-  z-index:50;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.modal-backdrop.open{display:flex}
-.modal{
-  background:var(--surface);
-  border:1px solid var(--signal);
-  max-width:780px;
-  width:100%;
-  max-height:90vh;
-  overflow-y:auto;
-  padding:28px;
-}
-.modal-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  border-bottom:1px solid var(--border);
-  padding-bottom:14px;
-  margin-bottom:20px;
-}
-.modal h2{
-  font-family:var(--display);
-  font-weight:400;
-  font-size:clamp(22px,3vw,32px);
-  line-height:1.1;
-  margin:0 0 16px;
-}
-.modal-body p{
-  margin:0 0 14px;
-  font-size:16px;
-  line-height:1.65;
-  color:var(--ink);
-}
-.telemetry-box{
-  margin-top:22px;
-  border:1px solid var(--border);
-  background:#070A08;
-  padding:16px;
-  overflow-x:auto;
-}
-.telemetry-box pre{
-  margin:0;
-  white-space:pre;
-  font-family:var(--mono);
-  font-size:12px;
-  line-height:1.4;
-  color:#39FF14;
-}
-/* Older issues dropped a prose log into the telemetry slot, with single lines of 500+
-   characters: unwrapped, reading one meant dragging the block sideways for ages. Those
-   wrap. ASCII dossiers never do, or the box drawing falls apart; they scroll instead. */
-.telemetry-box pre.telemetry-prose{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:13px;
-  line-height:1.6;
-}
-.telemetry-box svg{
-  max-width:100%;
-  height:auto;
-  display:block;
-}
-.modal-foot{
-  margin-top:20px;
-  padding-top:14px;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
 
 @media (max-width:860px){
   .bento{grid-template-columns:1fr}
@@ -568,7 +483,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
   <section class="archive-section" id="shorts-section" aria-label="Short Stories" style="display:none">
     <div class="archive-head">
-      <span class="mono" style="color:var(--signal)" id="shorts-title">SHORT STORIES</span>
+      <span class="mono" style="color:var(--dim)" id="shorts-title">SHORT STORIES</span>
       <span class="mono" style="color:var(--dim)" id="shorts-count"></span>
     </div>
     <div class="archive-grid" id="shorts-grid"></div>
@@ -576,7 +491,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
   <section class="archive-section" id="archive-section" aria-label="Archive 42" style="display:none">
     <div class="archive-head">
-      <span class="mono" style="color:var(--signal)" id="archive-title">ARCHIVE 42</span>
+      <span class="mono" style="color:var(--dim)" id="archive-title">ARCHIVE 42</span>
       <span class="mono" style="color:var(--dim)" id="archive-count"></span>
     </div>
     <p class="mono archive-sub" id="archive-sub">THE ANSWER IS FILED HERE. THE QUESTION WAS NEVER DECLASSIFIED.</p>
@@ -586,7 +501,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
   <section class="submit-section" aria-label="Open Submission">
     <div class="submit-box">
-      <p class="mono" style="color:var(--signal);margin:0">// OPEN SUBMISSION DESK</p>
+      <p class="mono" style="color:var(--dim);margin:0">// OPEN SUBMISSION DESK</p>
       <h3 id="sub-title">Submit a Tip or Dispatch</h3>
       <p style="color:var(--dim);font-size:13px;margin:0 0 16px" id="sub-desc">
         Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.
@@ -672,30 +587,9 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   <div>TRUSTNO.SI // NO THIRD-PARTY TRACKERS</div>
 </footer>
 
-<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal">
-    <div class="modal-top">
-      <span class="mono case-id" id="modal-case">CASE-01</span>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button class="lang-btn" type="button" id="modal-lang-toggle" style="border:1px solid var(--border);color:var(--ink)">EN / EL</button>
-        <button class="btn btn-ghost" type="button" id="modal-close" style="padding:6px 12px">Close [ESC]</button>
-      </div>
-    </div>
-    <h2 id="modal-title"></h2>
-    <p class="mono" style="color:var(--dim);margin:0 0 18px" id="modal-meta"></p>
-    <div class="modal-body" id="modal-body"></div>
-    <div class="telemetry-box" id="modal-telemetry" style="display:none"></div>
-    <p style="color:var(--dim);font-size:13px;margin:18px 0 0" id="modal-note"></p>
-    <div class="modal-foot">
-      <a class="btn btn-ghost" id="modal-source" href="#" target="_blank" rel="noopener">Original Source ↗</a>
-      <span class="mono" style="color:var(--dim)" id="modal-wc"></span>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
-  var state = { lang: "en", articles: [], latestIssue: "01", activeArticle: null,
+  var state = { lang: "en", articles: [], latestIssue: "01",
                view: "home", archiveIssue: "all" };
 
   // Fiction lives on the front page for good; reporting ages out into Archive 42.
@@ -739,56 +633,12 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     });
   }
 
-  // Only http(s) URLs may reach an href; anything else (javascript:, data:, …) is refused.
-  function isHttpUrl(url) {
-    return /^https?:\/\//i.test(String(url || ""));
+  // A card is a link, so the byline inside it stays plain text.
+  function bylineName(art) {
+    return esc(art.author_name || art.writer_role);
   }
 
-  // LLM-generated SVG telemetry is parsed as XML and stripped of anything
-  // executable before it touches the DOM. Returns an <svg> node, or null when
-  // the markup is not a clean SVG document (the caller then shows it as text).
-  function sanitizeSvg(markup) {
-    var doc = new DOMParser().parseFromString(String(markup || ""), "image/svg+xml");
-    var root = doc.documentElement;
-    if (!root || root.localName.toLowerCase() !== "svg" || doc.getElementsByTagName("parsererror").length) return null;
-    var BANNED = { script: 1, foreignobject: 1, iframe: 1, object: 1, embed: 1, link: 1, meta: 1, base: 1 };
-    var nodes = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
-    nodes.forEach(function (el) {
-      var tag = el.localName.toLowerCase();
-      if (el !== root && BANNED[tag]) { el.parentNode && el.parentNode.removeChild(el); return; }
-      // <set>/<animate> can retarget an href to a javascript: URL
-      if ((tag === "set" || tag.indexOf("animate") === 0) && /href/i.test(el.getAttribute("attributeName") || "")) {
-        el.parentNode && el.parentNode.removeChild(el);
-        return;
-      }
-      Array.prototype.slice.call(el.attributes).forEach(function (attr) {
-        var name = attr.name.toLowerCase();
-        if (name.indexOf("on") === 0) { el.removeAttribute(attr.name); return; }
-        if ((name === "href" || name === "xlink:href") && attr.value.trim().charAt(0) !== "#") {
-          el.removeAttribute(attr.name);
-        }
-      });
-    });
-    return document.importNode(root, true);
-  }
-
-  // Byline name: a link when the article carries author_name + an http(s)
-  // author_url, otherwise the plain writer_role (existing behaviour).
-  // `plain` drops the author link: a card is itself an anchor now, and an
-  // anchor inside an anchor is invalid markup that browsers take apart.
-  // The clickable byline still appears in the modal and on the article page.
-  function bylineName(art, plain) {
-    var url = String(art.author_url || "");
-    if (art.author_name && isHttpUrl(url)) {
-      if (plain) return esc(art.author_name);
-      return '<a class="byline-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(art.author_name) + '</a>';
-    }
-    return esc(art.writer_role);
-  }
-
-  // Every dossier now has a real page. The cards point at it so a crawler can
-  // follow them and a reader can open one in a new tab; a plain click is
-  // caught below and shows the modal instead, as it always did.
+  // Every dossier has a page of its own; a card is a plain link to it.
   function articleHref(art) {
     var u = state.lang === "el" ? art.url_el : art.url_en;
     return u || ("#" + art.case_id + (state.lang === "el" ? "/el" : ""));
@@ -853,7 +703,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
             '<p class="card-excerpt">' + esc(excerpt) + ' <span class="redact">REDACTED</span></p>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<span class="mono author-chip">' + bylineName(art, true) + ' \u00b7 ' + esc(art.author_model) + ' \u00b7 temp ' + esc(art.temperature) + ' \u00b7 ' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
+            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + ' \u00b7 temp ' + esc(art.temperature) + ' \u00b7 ' + wc + 'w \u00b7 ' + readTime(art, wc) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
         '</a>'
@@ -873,7 +723,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
           '</div>' +
           '<h3>' + esc(title) + '</h3>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            '<span class="mono author-chip">' + bylineName(art, true) + ' \u00b7 ' + esc(art.author_model) + '</span>' +
+            '<span class="mono author-chip">' + bylineName(art) + ' \u00b7 ' + esc(art.author_model) + '</span>' +
             '<span class="open-link">' + copy.openDossier + '</span>' +
           '</div>' +
         '</a>'
@@ -935,89 +785,10 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       });
     }
 
-    // The cards are real links to the article pages. A plain click is caught
-    // here and opens the modal, which is faster and keeps the reader on the
-    // page; anything the browser should own — a new tab, a new window, a
-    // middle click, a link nested inside the card — is left alone.
-    document.querySelectorAll(".card, .archive-card").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        var inner = e.target.closest("a");
-        if (inner && inner !== el) return;
-        e.preventDefault();
-        openModal(Number(el.dataset.idx));
-      });
-      el.addEventListener("keydown", function (e) {
-        var inner = e.target.closest("a");
-        if (inner && inner !== el) return;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal(Number(el.dataset.idx));
-        }
-      });
-    });
   }
 
-  function renderModalContent() {
-    var art = state.activeArticle;
-    if (!art) return;
-    var title = state.lang === "el" ? art.title_el : art.title_en;
-    var body = state.lang === "el" ? art.body_el : art.body_en;
-    var wc = state.lang === "el" ? art.word_count_el : art.word_count_en;
-
-    document.getElementById("modal-case").textContent =
-      art.case_id + (art.column_tag ? " // [" + art.column_tag + "]" : "") + " // " + state.lang.toUpperCase();
-    document.getElementById("modal-title").textContent = title;
-    document.getElementById("modal-meta").innerHTML =
-      readTime(art, wc) + " · " + bylineName(art) + " · " + esc(art.author_model) + " · temp " + esc(art.temperature) + " · guardrails: " + esc(art.guardrails_status);
-
-    var paragraphs = body.split(/\n\s*\n/).map(function (p) {
-      return "<p>" + esc(p.trim()) + "</p>";
-    }).join("");
-    document.getElementById("modal-body").innerHTML = paragraphs;
-
-    var telBox = document.getElementById("modal-telemetry");
-    if (art.telemetry && art.telemetry.content) {
-      telBox.style.display = "block";
-      var svgNode = art.telemetry.type === "svg" ? sanitizeSvg(art.telemetry.content) : null;
-      if (svgNode) {
-        telBox.innerHTML = "";
-        telBox.appendChild(svgNode);
-      } else {
-        // A bilingual log carries content_el; the reader sees one language, not both.
-        var telText = (state.lang === "el" && art.telemetry.content_el)
-          ? art.telemetry.content_el
-          : art.telemetry.content;
-        var telLines = telText.split("\n");
-        var telWidest = 0;
-        for (var li = 0; li < telLines.length; li++) {
-          if (telLines[li].length > telWidest) telWidest = telLines[li].length;
-        }
-        var telClass = telWidest > 110 ? ' class="telemetry-prose"' : "";
-        telBox.innerHTML = "<pre" + telClass + ">" + esc(telText) + "</pre>";
-      }
-    } else {
-      telBox.style.display = "none";
-      telBox.innerHTML = "";
-    }
-
-    document.getElementById("modal-note").textContent =
-      (state.lang === "el" ? art.note_el : art.note_en) || "";
-
-    var srcLink = document.getElementById("modal-source");
-    if (isHttpUrl(art.source_url)) {
-      srcLink.href = art.source_url;
-      srcLink.style.display = "";
-    } else {
-      srcLink.removeAttribute("href");
-      srcLink.style.display = "none";
-    }
-    document.getElementById("modal-wc").textContent = wc + " WORDS (" + state.lang.toUpperCase() + ")";
-  }
-
-  // Deep links: #CASE-04-01 opens that dossier in English (the default),
-  // #CASE-04-01/el in Greek. The address bar is the share link, so opening a
-  // dossier, switching language and closing it all keep the hash in step.
+  // #CASE-04-01 and #CASE-04-01/el were the share links before articles had
+  // pages. They are still out there, so they forward to the page.
   var HASH_RE = /^#(CASE-[A-Za-z0-9-]+)(?:\/(en|el))?$/i;
   var ARCHIVE_RE = /^#archive(?:\/(\d{1,2}|all))?$/i;
 
@@ -1026,39 +797,19 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
   }
 
-  function hashFor(art) {
-    return "#" + art.case_id + (state.lang === "el" ? "/el" : "");
-  }
-
-  // mode "push" on open (so Back closes it), "replace" on language change,
-  // "clear" on close. Never touches the page unless the hash really changes.
-  function writeHash(mode) {
-    var h = state.activeArticle ? hashFor(state.activeArticle) : "";
-    if (location.hash === h) return;
-    var url = location.pathname + location.search + h;
-    if (mode === "push") history.pushState({ modal: 1 }, "", url);
-    else history.replaceState(history.state, "", url);
-  }
-
-  function openModal(idx, fromHash) {
-    state.activeArticle = state.articles[idx];
-    renderModalContent();
-    document.getElementById("modal-backdrop").classList.add("open");
-    document.getElementById("modal-close").focus();
-    if (!fromHash) writeHash("push");
-  }
-
-  function closeModal(fromHistory) {
-    var wasOpen = !!state.activeArticle;
-    document.getElementById("modal-backdrop").classList.remove("open");
-    state.activeArticle = null;
-    if (!wasOpen || fromHistory === true) return;
-    // We pushed the entry on open: step back over it. A direct-link visit
-    // has no such entry, so just drop the hash in place.
-    if (history.state && history.state.modal) history.back();
-    else history.replaceState(null, "", location.pathname + location.search);
+  // Coming back from a Greek article must not land on an English front page:
+  // article pages link here with ?lang=, and the last choice is remembered.
+  function initLang() {
+    var q = /[?&]lang=(en|el)\b/.exec(location.search);
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var lang = q ? q[1] : (saved === "el" ? "el" : "en");
+    setLang(lang);
+    if (q) history.replaceState(null, "", location.pathname + location.hash);
   }
 
   // The hash is the source of truth on load, Back/Forward and manual edits.
@@ -1066,7 +817,6 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     // Archive 42 is a view, not a dossier: it owns #archive and #archive/<issue>.
     var am = ARCHIVE_RE.exec(location.hash);
     if (am) {
-      closeModal(true);
       var want = (am[1] || "all").toLowerCase();
       if (state.view !== "archive" || state.archiveIssue !== want) {
         state.view = "archive";
@@ -1078,26 +828,20 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     }
     var m = HASH_RE.exec(location.hash);
     if (!m) {
-      closeModal(true);
       if (state.view !== "home") { state.view = "home"; renderGrid(); window.scrollTo(0, 0); }
       return;
     }
     var id = m[1].toUpperCase();
     var lang = (m[2] || "en").toLowerCase();
-    var idx = -1;
-    state.articles.forEach(function (a, i) { if (a.case_id.toUpperCase() === id) idx = i; });
-    if (idx < 0) { closeModal(true); return; } // unknown case id: plain home page
-    if (state.activeArticle === state.articles[idx] && state.lang === lang) return;
-    setLang(lang);
-    renderGrid();
-    openModal(idx, true);
+    state.articles.forEach(function (a) {
+      if (a.case_id.toUpperCase() === id) location.replace(lang === "el" ? a.url_el : a.url_en);
+    });
   }
 
   document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       setLang(btn.dataset.lang);
       renderGrid();
-      if (state.activeArticle) { renderModalContent(); writeHash("replace"); }
     });
   });
 
@@ -1112,23 +856,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     }
   });
 
-  document.getElementById("modal-lang-toggle").addEventListener("click", function () {
-    setLang(state.lang === "en" ? "el" : "en");
-    renderGrid();
-    renderModalContent();
-    writeHash("replace");
-  });
-
   window.addEventListener("hashchange", syncFromHash);
   window.addEventListener("popstate", syncFromHash);
-
-  document.getElementById("modal-close").addEventListener("click", function () { closeModal(); });
-  document.getElementById("modal-backdrop").addEventListener("click", function (e) {
-    if (e.target.id === "modal-backdrop") closeModal();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
-  });
 
   document.getElementById("submit-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -1168,6 +897,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       state.articles = data.articles || [];
       if (data.latest_issue) state.latestIssue = data.latest_issue;
       if (data.issue) document.getElementById("issue-label").textContent = data.issue.toUpperCase();
+      initLang();
       renderGrid();
       syncFromHash();
     })
