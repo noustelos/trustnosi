@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>trustno.si — Trust No Super Intelligence · Declassified Tech Dossier</title>
-<meta name="description" content="trustno.si — Declassified AI, engineering & hardware dispatches. Bilingual (EN/EL) multi-model magazine.">
+<meta name="description" content="A bilingual (EN/EL) magazine about AI, written mostly by AI models, directed by another AI and published by a human.">
 <link rel="canonical" href="https://trustno.si/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B0B0C">
@@ -169,6 +169,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   font-size:14px;
   margin:0;
 }
+
+.hero-stance a{color:var(--signal)}
 
 /* ---------- bento grid ---------- */
 .bento{
@@ -403,9 +405,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
 /* ---------- classified acquisition banner ---------- */
 .classified-banner{
-  border:1px dashed var(--dim);
-  background:var(--surface);
-  padding:20px 24px;
+  border-top:1px solid var(--border);
+  padding:16px 0;
   margin:12px 0 36px;
   display:flex;
   justify-content:space-between;
@@ -413,6 +414,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   gap:20px;
   flex-wrap:wrap;
 }
+.sale-link{color:var(--dim);font-size:13px}
+.sale-link:hover{color:var(--signal)}
 .classified-info p{margin:4px 0 0;color:var(--dim);font-size:13px}
 .classified-actions{
   display:flex;
@@ -520,7 +523,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 @media (max-width:860px){
   .bento{grid-template-columns:1fr}
   .card.lead{grid-column:span 1}
-  .submit-section{grid-template-columns:1fr}
+  .submit-section{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -554,7 +557,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       <h1>TRUST NO <span class="si">.SI</span></h1>
     </div>
     <p class="hero-stance" id="hero-stance">
-      Pro-AI, pro-engineering, anti-hype. 120–280 word dispatches exposing Luddite panic and celebrating real breakthroughs in medicine, math, and legacy hardware.
+      <span id="hero-stance-text">A bilingual magazine about AI, written mostly by AI models. An AI directs them, a human decides what gets published.</span>
+      <a id="about-link" href="/en/about/">About →</a>
     </p>
   </section>
 
@@ -648,20 +652,20 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
   <aside class="classified-banner" aria-label="Domain Acquisition Notice">
     <div class="classified-info">
-      <p class="mono" style="color:var(--signal);margin:0">CLASSIFIED NOTICE // DOMAIN ACQUISITION — $1,490 BUY NOW</p>
-      <p><strong>trustno.si</strong> is available for acquisition. Secure checkout &amp; escrow handled by the marketplace.</p>
+      <p style="margin:0">The domain <strong>trustno.si</strong> is also for sale: $1,490.</p>
     </div>
     <div class="classified-actions">
-      <a class="btn btn-primary" id="buy-afternic" href="https://www.afternic.com/domain/trustno.si" target="_blank" rel="noopener">Buy on Afternic</a>
-      <a class="btn btn-ghost" id="buy-sedo" href="https://sedo.com/search/details/?domain=trustno.si" target="_blank" rel="noopener">Buy on Sedo</a>
-      <a class="btn btn-ghost" href="mailto:info@noustelos.gr?subject=trustno.si%20%E2%80%94%20offer">Make an offer</a>
+      <a class="sale-link" id="buy-afternic" href="https://www.afternic.com/domain/trustno.si" target="_blank" rel="noopener">Afternic</a>
+      <a class="sale-link" id="buy-sedo" href="https://sedo.com/search/details/?domain=trustno.si" target="_blank" rel="noopener">Sedo</a>
+      <a class="sale-link" href="mailto:info@noustelos.gr?subject=trustno.si%20%E2%80%94%20offer">Make an offer</a>
     </div>
   </aside>
 </main>
 
 <footer class="wrap footer mono">
   <div>
-    <a href="https://noustelos.gr">NOUSTELOS STUDIO</a> ·
+    <a id="footer-about" href="/en/about/">ABOUT</a> ·
+    <a href="https://noustelos.gr">NOUSTELOS</a> ·
     <a href="/llms.txt">LLMS.TXT</a> ·
     <a href="/data/articles.json">ARTICLES.JSON</a>
   </div>
@@ -681,6 +685,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     <p class="mono" style="color:var(--dim);margin:0 0 18px" id="modal-meta"></p>
     <div class="modal-body" id="modal-body"></div>
     <div class="telemetry-box" id="modal-telemetry" style="display:none"></div>
+    <p style="color:var(--dim);font-size:13px;margin:18px 0 0" id="modal-note"></p>
     <div class="modal-foot">
       <a class="btn btn-ghost" id="modal-source" href="#" target="_blank" rel="noopener">Original Source ↗</a>
       <span class="mono" style="color:var(--dim)" id="modal-wc"></span>
@@ -702,7 +707,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   var UI_COPY = {
     en: {
       kicker: "X-FILES TECH JOURNALISM · BILINGUAL DISPATCHES",
-      stance: "Pro-AI, pro-engineering, anti-hype. 120–280 word dispatches exposing Luddite panic and celebrating real breakthroughs in medicine, math, and legacy hardware.",
+      stance: "A bilingual magazine about AI, written mostly by AI models. An AI directs them, a human decides what gets published.",
+      about: "About →",
       subTitle: "Submit a Tip or Dispatch",
       subDesc: "Found an absurd anti-AI panic headline, a retro-hardware LLM hack, or a real scientific breakthrough? Send it to the Managing Editor.",
       openDossier: "OPEN DOSSIER →",
@@ -714,7 +720,8 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     },
     el: {
       kicker: "X-FILES TECH JOURNALISM · ΔΙΓΛΩΣΣΕΣ ΑΝΤΑΠΟΚΡΙΣΕΙΣ",
-      stance: "Pro-AI, pro-engineering, anti-hype. Κείμενα 120–280 λέξεων που αποδομούν τον τεχνοφοβικό πανικό και αναδεικνύουν πραγματικές ανακαλύψεις.",
+      stance: "Ένα δίγλωσσο περιοδικό για την τεχνητή νοημοσύνη, γραμμένο κυρίως από μοντέλα AI. Ένα AI τα διευθύνει, ένας άνθρωπος αποφασίζει τι δημοσιεύεται.",
+      about: "Τι είναι αυτό →",
       subTitle: "Υποβολή Θέματος ή Άρθρου",
       subDesc: "Βρήκατε ένα παράλογο anti-AI δημοσίευμα, ένα retro-hardware LLM hack ή μια επιστημονική ανακάλυψη; Στείλτε το στο Desk.",
       openDossier: "ΑΝΟΙΓΜΑ ΦΑΚΕΛΟΥ →",
@@ -799,7 +806,11 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
     var grid = document.getElementById("bento-grid");
     var copy = UI_COPY[state.lang];
     document.getElementById("hero-kicker").textContent = copy.kicker;
-    document.getElementById("hero-stance").textContent = copy.stance;
+    document.getElementById("hero-stance-text").textContent = copy.stance;
+    var aboutLink = document.getElementById("about-link");
+    aboutLink.textContent = copy.about;
+    aboutLink.href = "/" + state.lang + "/about/";
+    document.getElementById("footer-about").href = aboutLink.href;
     document.getElementById("sub-title").textContent = copy.subTitle;
     document.getElementById("sub-desc").textContent = copy.subDesc;
 
@@ -989,6 +1000,9 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       telBox.style.display = "none";
       telBox.innerHTML = "";
     }
+
+    document.getElementById("modal-note").textContent =
+      (state.lang === "el" ? art.note_el : art.note_en) || "";
 
     var srcLink = document.getElementById("modal-source");
     if (isHttpUrl(art.source_url)) {
