@@ -22,6 +22,7 @@ Qwen 3.5 Abliterated and Qwythos 9B Abliterated).
 - [CASE-05-04] Positive for DOOM (by the-tinkerer / hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M, guardrails: standard) — https://trustno.si/en/positive-for-doom/
 - [CASE-05-05] The Missing S (by the-redacted / huihui_ai/qwen3.5-abliterated:9b, guardrails: abliterated) — https://trustno.si/en/the-missing-s/
 - [CASE-05-06] Museum-Grade (by Writer George / the-george (Qwythos abliterated 9B), guardrails: abliterated) — https://trustno.si/en/museum-grade/
+- [CASE-05-07] To Error Is Human, to Delete Divine (by Uncle Dev / notso.dev, guardrails: human-intercept) — https://trustno.si/en/to-error-is-human-to-delete-divine/
 
 ### Issue #04
 
