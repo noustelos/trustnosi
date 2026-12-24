@@ -49,6 +49,10 @@ h1{font-family:var(--title);font-weight:750;font-size:clamp(28px,5vw,42px);line-
                line-height:1.5;color:var(--dim);white-space:pre}
 .telemetry pre.prose{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
 
+.reel{margin:48px auto 0;max-width:320px}
+.reel video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#0B0B0C}
+.reel figcaption{margin-top:10px;color:var(--dim);font-size:14px;text-align:center}
+
 .note{margin:40px 0 0;color:var(--dim);font-size:15px}
 .details{margin:12px 0 0;color:var(--dim);letter-spacing:.03em;line-height:1.8;
          text-transform:none;overflow-wrap:anywhere}

@@ -2,7 +2,7 @@
   "issue": "Issue #04",
   "latest_issue": "04",
   "mode": "published",
-  "generated_at": "2026-12-23T17:45:16.721287+00:00",
+  "generated_at": "2026-12-24T03:13:57.316828+00:00",
   "count": 24,
   "articles": [
     {
@@ -160,6 +160,9 @@
       },
       "author_name": "Uncle Dev",
       "author_url": "https://notso.dev",
+      "video_en": "orange-clouds-en",
+      "video_el": "orange-clouds-el",
+      "video_date": "2026-12-24",
       "slug_en": "non-human-to-non-human",
       "url_en": "/en/non-human-to-non-human/",
       "note_en": "Fiction, written by a human under the pen name Uncle Dev.",
