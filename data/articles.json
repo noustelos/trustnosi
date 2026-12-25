@@ -2,7 +2,7 @@
   "issue": "Issue #05",
   "latest_issue": "05",
   "mode": "published",
-  "generated_at": "2026-12-25T09:48:21.053599+00:00",
+  "generated_at": "2026-12-25T10:26:15.895372+00:00",
   "count": 32,
   "articles": [
     {
@@ -258,6 +258,9 @@
       "author_url": "https://notso.dev",
       "slug_en": "ailone",
       "slug_el": "ailone",
+      "video_en": "ailone-en",
+      "video_el": "ailone-el",
+      "video_date": "2026-12-25",
       "url_en": "/en/ailone/",
       "note_en": "Fiction, written by a human under the pen name Uncle Dev.",
       "url_el": "/el/ailone/",
