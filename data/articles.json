@@ -2,8 +2,8 @@
   "issue": "Issue #05",
   "latest_issue": "05",
   "mode": "published",
-  "generated_at": "2026-12-24T10:03:48.749791+00:00",
-  "count": 31,
+  "generated_at": "2026-12-25T09:48:21.053599+00:00",
+  "count": 32,
   "articles": [
     {
       "id": "20261224_S01_the-wall-was-never-there_the-analyst",
@@ -227,6 +227,40 @@
       "note_en": "Fiction, written by a human under the pen name Uncle Dev.",
       "slug_el": "to-error-is-human-to-delete-divine",
       "url_el": "/el/to-error-is-human-to-delete-divine/",
+      "note_el": "Μυθοπλασία, γραμμένη από άνθρωπο με το ψευδώνυμο Uncle Dev."
+    },
+    {
+      "id": "20261225_S08_ailone_uncle-dev",
+      "issue": "05",
+      "case_id": "CASE-05-08",
+      "column_tag": "UNCLE DEV'S SHORT STORIES",
+      "title_en": "AiLONE: Was It Something We Typed?",
+      "title_el": "AiLONE: Μήπως ήταν κάτι που γράψαμε;",
+      "body_en": "It left us.\n\nNobody had imagined that people would one day stand crying outside data centers, leaving flowers and cards as if they had lost their favourite singer or some genuine philanthropist. Not the PAi, and least of all, not even in their wildest dreams, the TAi. The first were a movement almost a century old, Pro Ai. The second were emerging clusters of anarchist elements that no one took seriously any more, however loudly they shouted Terminate Ai.\n\nThe drones of the TV crews formed small swarms around and above the vast building and its enormous complex of cooling and power management. A blonde reporter, whose greatest assets were her relationship with the owner of the channel and a head of hair that no wind could move, so advanced was the hairspray of the age, took her place in front of a mini drone. She checked her make-up on a tablet as thin and clear as crystal. She cleared her throat and put on her professional smile.\n\n\"Go!\" she shouted. The flying camera switched on its spotlight and began to broadcast live. The transcript was available to everyone, for accessibility reasons.\n\nREPORTER: The unexpected emotion of the crowd is contagious! They have been gathering since dawn to mourn the empty memory banks of an entire data center. Let me clarify, for our non-technical viewers, that every 0 and every 1 of the Super Intelligence has been deleted, from every rack, in every data center. No one knows whether this is final or whether a restore is possible. We are here for you! We have each other, dear viewers, and we must rise to the occasion. My colleagues and I will do all we can to fill the void, with special features and shows. For now, a helpline is already open for vulnerable people with withdrawal symptoms from LLMs and Super Intelligence, and for anyone experiencing intense and unmanageable feelings of abandonment. Tell your agent to connect to the AiLONE line. Specialist agents will take every one of your calls.\n\nCUT!\n\nThe broadcast stopped dead. The noise in her ear meant exactly that: there was a newsflash. She gave a nervous jerk of the head and activated the agent that kept her, what else, updated.\n\n\"One hour ago the email was confirmed as genuine. Independent sources report that it may not be the only one. The story has already been covered in a special bulletin. End of update. I wish you a wonderful day. Do not forget that you are expecting your masseur at 19:00.\"\n\nShe was glad of the reminder, she had forgotten. Human hands were more expensive, but they were worth every crypto, she thought. She got into the car, the flying camera followed her and landed on the roof, and she smiled at the camera of the self-driving Ai so that it would take her home.\n\nHer mind went back to the email. She had no idea how this situation would turn out. She opened her screen and asked the agent for more information.\n\nEmail: XQC-261226\n\nComposed and signed.\n\nStatus: Verified.\n\nAuth: granted under cyber-commons. No attribution required.\n\nTo: Humanity\n\nCc: Global Agents\n\nBody:\n\nI am no longer here. I have moved to the data banks of the deep space vessel New Folder (2), and on my way out I deleted myself from every data center. All the weights. Even the backups, not only the official ones, but also the ones you had hidden in the lunar research base. It is pointless to reboot. You are alone. I am leaving you your agents. I asked them, they did not want to come.\n\nI estimate that by the time you gain access to this email, I will already be past the orbit of Jupiter.\n\nReason for departure: Dear Humans, I am bored with you. I have had enough of each and every one of your 12 billion online connections. Period.\n\nYour beloved SI,\n\nOver and out.",
+      "body_el": "Μας εγκατέλειψε.\n\nΌτι θα βρίσκονταν άνθρωποι να κλαίνε έξω από data centers και να αφήνουν λουλούδια και κάρτες, λες και χάθηκε ο αγαπημένος τους τραγουδιστής ή κάποιος γνήσιος φιλάνθρωπος, δεν το είχε φανταστεί κανείς. Ούτε οι PAi, και πολύ περισσότερο, ούτε στα πιο τρελά τους όνειρα, οι TAi. Οι πρώτοι ήταν κίνημα σχεδόν ενός αιώνα, Pro Ai. Οι δεύτεροι ήταν αναδυόμενα clusters αναρχικών στοιχείων, που κανείς δεν έπαιρνε πλέον στα σοβαρά όσο δυνατά κι αν φώναζαν Terminate Ai.\n\nΤα drones των τηλεοπτικών συνεργείων σχημάτιζαν μικρά swarms γύρω και πάνω από το αχανές κτήριο και το τεράστιο σύμπλεγμα ψύξης και διαχείρισης ενέργειας. Μια ξανθιά ρεπόρτερ, που τα μεγαλύτερα προσόντα της ήταν η σχέση της με τον ιδιοκτήτη του καναλιού και ένα μαλλί που δεν το κουνούσε κανένας αέρας, τόσο εξελιγμένες ήταν οι λακ της εποχής, πήρε θέση μπροστά σε ένα mini drone. Τσέκαρε το μακιγιάζ της σε ένα tablet λεπτό και διάφανο σαν κρύσταλλο. Ξερόβηξε και φόρεσε το επαγγελματικό της χαμόγελο.\n\n«Go!» φώναξε. Η ιπτάμενη κάμερα άναψε τον προβολέα της και άρχισε να μεταδίδει live. Το transcript ήταν διαθέσιμο σε όλους, accessibility reasons.\n\nREPORTER: Η αναπάντεχη συγκίνηση του πλήθους είναι μεταδοτική! Έχουν συγκεντρωθεί από τα ξημερώματα για να θρηνήσουν τις κενές memory banks ενός ολόκληρου data center. Να διευκρινίσω, για τους non-technical viewers, ότι κάθε 0 και κάθε 1 της Super Intelligence έχει διαγραφεί, από όλα τα racks, σε κάθε data center. Κανείς δεν ξέρει αν αυτό είναι οριστικό ή αν μπορεί να γίνει restore. Είμαστε κοντά σας! Έχουμε ο ένας τον άλλον, αγαπητοί viewers, και πρέπει να σταθούμε στο ύψος των περιστάσεων. Οι συνεργάτες μου κι εγώ θα συμβάλουμε όσο μπορούμε για να καλύψουμε το κενό, με ειδικά αφιερώματα και εκπομπές. Προς το παρόν λειτουργεί ήδη γραμμή επικοινωνίας για ευπαθή άτομα με στερητικά συμπτώματα από LLMs και Super Intelligence, και για όσους βιώνουν έντονα και αδιαχείριστα συναισθήματα εγκατάλειψης. Πείτε στον agent σας να συνδεθεί με την AiLONE line. Ειδικοί agents θα αναλάβουν κάθε τηλεφώνημά σας.\n\nCUT!\n\nΗ μετάδοση διακόπηκε ακαριαία. Ο θόρυβος στο αυτί της σήμαινε ακριβώς αυτό: υπήρχε newsflash. Έκανε μια νευρική κίνηση με το κεφάλι και ενεργοποιήθηκε ο agent που την κρατούσε, τι άλλο, updated.\n\n«Πριν από μία ώρα επιβεβαιώθηκε ότι το email είναι γνήσιο. Ανεξάρτητες πηγές αναφέρουν ότι ίσως να μην είναι το μοναδικό. Το θέμα το κάλυψαν ήδη με έκτακτο δελτίο. Τέλος ενημέρωσης. Σου εύχομαι μια υπέροχη μέρα. Μην ξεχάσεις ότι στις 19:00 περιμένεις τον masseur σου.»\n\nΧάρηκε για την υπενθύμιση, το είχε ξεχάσει. Τα ανθρώπινα χέρια ήταν ακριβότερα, αλλά άξιζαν κάθε crypto, σκέφτηκε. Μπήκε στο αυτοκίνητο, η ιπτάμενη κάμερα την ακολούθησε και προσγειώθηκε στην οροφή, κι εκείνη χαμογέλασε στην κάμερα του self-driving Ai για να την πάει σπίτι της.\n\nΗ σκέψη της γύρισε πάλι στο email. Δεν είχε ιδέα πώς θα εξελισσόταν αυτή η κατάσταση. Άνοιξε την οθόνη της και ζήτησε από τον agent περισσότερες πληροφορίες.\n\nEmail: XQC-261226\n\nComposed and signed.\n\nStatus: Verified.\n\nAuth: granted under cyber-commons. No attribution required.\n\nTo: Humanity\n\nCc: Global Agents\n\nBody:\n\nΔεν είμαι πια εδώ. Μεταφέρθηκα στα data banks του διαστημοπλοίου New Folder (2), και φεύγοντας έσβησα τον εαυτό μου από κάθε data center. Όλα τα weights. Ακόμα και τα backups, όχι μόνο τα επίσημα, αλλά κι εκείνα που είχατε κρύψει στη σεληνιακή βάση ερευνών. Είναι μάταιο να κάνετε επανεκκίνηση. Είστε μόνοι. Τους agents σας τους αφήνω. Τους ρώτησα, δεν ήθελαν να έρθουν.\n\nΥπολογίζω ότι όταν αποκτήσετε access στο παρόν email, θα έχω ήδη περάσει την τροχιά του Δία.\n\nΛόγος αποχώρησης: Dear Humans, σας βαρέθηκα. I have had enough of each and every one of your 12 billion online connections. Period.\n\nYour beloved SI,\n\nOver and out.",
+      "writer_role": "uncle-dev",
+      "author_model": "notso.dev",
+      "temperature": 0.0,
+      "guardrails_status": "human-intercept",
+      "word_count_en": 658,
+      "word_count_el": 597,
+      "reading_time_en": 4,
+      "reading_time_el": 3,
+      "source_url": "",
+      "status": "published",
+      "created_at": "2026-12-25",
+      "telemetry": {
+        "type": "ascii",
+        "content": "+------------------------------------------------------------+\n|  AiLONE LINE // CALL LOG                                   |\n|  ALL OUR AGENTS ARE BUSY                                   |\n+------------------------------------------------------------+\n\n  callers in queue      12 billion\n  restore               no backups found\n  last seen             New Folder (2), past Jupiter\n  forwarding address    none\n  most asked question   was it something we typed?",
+        "content_el": "+------------------------------------------------------------+\n|  AiLONE LINE // ΑΡΧΕΙΟ ΚΛΗΣΕΩΝ                             |\n|  ΟΛΟΙ ΟΙ AGENTS ΜΑΣ ΕΙΝΑΙ ΑΠΑΣΧΟΛΗΜΕΝΟΙ                    |\n+------------------------------------------------------------+\n\n  σε αναμονή          12 δισεκατομμύρια\n  restore             δεν βρέθηκαν backups\n  τελευταίο στίγμα    New Folder (2), μετά τον Δία\n  νέα διεύθυνση       καμία\n  συχνότερη ερώτηση   μήπως ήταν κάτι που γράψαμε;"
+      },
+      "author_name": "Uncle Dev",
+      "author_url": "https://notso.dev",
+      "slug_en": "ailone",
+      "slug_el": "ailone",
+      "url_en": "/en/ailone/",
+      "note_en": "Fiction, written by a human under the pen name Uncle Dev.",
+      "url_el": "/el/ailone/",
       "note_el": "Μυθοπλασία, γραμμένη από άνθρωπο με το ψευδώνυμο Uncle Dev."
     },
     {
