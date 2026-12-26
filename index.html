@@ -486,6 +486,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       <span class="mono" style="color:var(--dim)" id="shorts-title">SHORT STORIES</span>
       <span class="mono" style="color:var(--dim)" id="shorts-count"></span>
     </div>
+    <div class="issue-chips" id="shorts-chips" style="display:none"></div>
     <div class="archive-grid" id="shorts-grid"></div>
   </section>
 
@@ -590,12 +591,25 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 <script>
 (function () {
   var state = { lang: "en", articles: [], latestIssue: "01",
-               view: "home", archiveIssue: "all" };
+               view: "home", archiveIssue: "all", shortsWriter: "all" };
 
   // Fiction lives on the front page for good; reporting ages out into Archive 42.
   var SHORT_STORY_TAGS = ["UNCLE DEV'S SHORT STORIES", "DEEP SPACE DISPATCHES"];
   function isShortStory(art) {
     return SHORT_STORY_TAGS.indexOf(String(art.column_tag || "").toUpperCase()) >= 0;
+  }
+
+  // The two short-story authors, keyed the same way the build groups them.
+  function shortsAuthorKey(art) {
+    var n = String(art.author_name || "").trim();
+    if (n === "Uncle Dev") return "uncle-dev";
+    if (n === "Writer George" || art.writer_role === "the-george") return "george";
+    return art.writer_role || "unknown";
+  }
+  function writerLabel(key) {
+    if (key === "uncle-dev") return "UNCLE DEV";
+    if (key === "george") return "GEORGE";
+    return String(key).replace(/-/g, " ").toUpperCase();
   }
 
   var UI_COPY = {
@@ -745,8 +759,44 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
       if (shortsList.length) {
         shortsSec.style.display = "block";
         document.getElementById("shorts-title").textContent = copy.shortsTitle;
-        document.getElementById("shorts-count").textContent = shortsList.length + copy.files;
-        document.getElementById("shorts-grid").innerHTML = shortsList.map(smallCard).join("");
+
+        var writers = [];
+        shortsList.forEach(function (it) {
+          var k = shortsAuthorKey(it.art);
+          if (writers.indexOf(k) < 0) writers.push(k);
+        });
+        var wOrder = ["uncle-dev", "george"];
+        writers.sort(function (a, b) {
+          var ia = wOrder.indexOf(a), ib = wOrder.indexOf(b);
+          return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        });
+
+        var wantW = state.shortsWriter;
+        if (wantW !== "all" && writers.indexOf(wantW) < 0) wantW = "all";
+        var shownShorts = wantW === "all" ? shortsList : shortsList.filter(function (it) {
+          return shortsAuthorKey(it.art) === wantW;
+        });
+
+        var chipsEl = document.getElementById("shorts-chips");
+        if (writers.length > 1) {
+          chipsEl.style.display = "";
+          chipsEl.innerHTML =
+            ['<button class="issue-chip" type="button" data-writer="all" aria-pressed="' + (wantW === "all") + '">' + esc(copy.allIssues) + '</button>']
+              .concat(writers.map(function (k) {
+                return '<button class="issue-chip" type="button" data-writer="' + esc(k) + '" aria-pressed="' + (wantW === k) + '">' + esc(writerLabel(k)) + '</button>';
+              })).join("");
+          chipsEl.querySelectorAll(".issue-chip").forEach(function (b) {
+            b.addEventListener("click", function () {
+              state.shortsWriter = b.dataset.writer;
+              renderGrid();
+            });
+          });
+        } else {
+          chipsEl.style.display = "none";
+        }
+
+        document.getElementById("shorts-count").textContent = shownShorts.length + copy.files;
+        document.getElementById("shorts-grid").innerHTML = shownShorts.map(smallCard).join("");
       } else {
         shortsSec.style.display = "none";
       }
