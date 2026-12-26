@@ -608,7 +608,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
   }
   function writerLabel(key) {
     if (key === "uncle-dev") return "UNCLE DEV";
-    if (key === "george") return "GEORGE";
+    if (key === "george") return "THE GEORGE";
     return String(key).replace(/-/g, " ").toUpperCase();
   }
 
@@ -649,6 +649,7 @@ a.card,a.archive-card{text-decoration:none;color:inherit}
 
   // A card is a link, so the byline inside it stays plain text.
   function bylineName(art) {
+    if (shortsAuthorKey(art) === "george") return "The George";
     return esc(art.author_name || art.writer_role);
   }
 
